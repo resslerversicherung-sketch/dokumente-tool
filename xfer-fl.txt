@@ -186,7 +186,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .dot{width:9px;height:9px;border-radius:50%;background:#10b39b;animation:blink 1s infinite}
 .hr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eef2f7;font-size:14px;opacity:0;transform:translateX(-10px);transition:all .35s}.hr.on{opacity:1;transform:none}.hr span{color:var(--mu)}.hr b{font-weight:800}.hr b.ok{color:#0b8a77}
 .hr{max-height:0;padding:0!important;overflow:hidden;border-top-color:transparent}.hr.on{max-height:60px;padding:7px 0!important;border-top-color:#eef2f7}.hr b{white-space:nowrap}.hr span{white-space:nowrap}
-@media(max-width:759px){#dzv{transition:object-position .3s linear}.hdp{top:auto;bottom:92px;left:12px;right:12px;max-width:none;padding:10px 14px;border-radius:16px}.hh b{font-size:14px}.hr{font-size:13px}.cr{width:26px;height:26px;border-width:2px}.cr.tl,.cr.bl{left:12%}.cr.tr,.cr.br{right:12%}.cr.tl,.cr.tr{top:14%}.cr.bl,.cr.br{bottom:48%}}
+#dzc{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(22px);display:none}@media(max-width:759px){#dzc{display:block}#dzv{object-fit:contain;transform-origin:50% 50%!important}.cr.tl,.cr.tr{top:30%!important}.cr.bl,.cr.br{bottom:auto!important;top:52%!important}.hdp{top:auto;bottom:92px;left:12px;right:12px;max-width:none;padding:10px 14px;border-radius:16px}.hh b{font-size:14px}.hr{font-size:13px}.cr{width:26px;height:26px;border-width:2px}.cr.tl,.cr.bl{left:12%}.cr.tr,.cr.br{right:12%}.cr.tl,.cr.tr{top:14%}.cr.bl,.cr.br{bottom:48%}}
 @media(min-width:760px){.hdp{left:40px;top:100px}}
 .zp{position:relative;height:400vh;padding:0!important;background:linear-gradient(180deg,#f4f8fd,#eaf2ff)}.zps{position:sticky;top:58px;height:calc(100svh - 58px);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 14px 90px;gap:14px}
 .zph{width:100%;max-width:1100px}.zph h2{font-size:clamp(28px,7.5vw,60px);line-height:1;letter-spacing:-.04em;margin:10px 0 0;font-weight:900}
@@ -235,7 +235,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  </div>
 </section>
 
-<section class="dz" id="dz"><div class="dzs"><video class="vbg" id="dzv" src="<?php echo $fv; ?>px3151461.mp4" autoplay muted loop playsinline preload="auto"></video>
+<section class="dz" id="dz"><div class="dzs"><canvas id="dzc" width="64" height="36"></canvas><video class="vbg" id="dzv" src="<?php echo $fv; ?>px3151461.mp4" autoplay muted loop playsinline preload="auto"></video>
  <div class="vsh"></div>
  <div class="dzt" id="dzt"><span class="pill">Ihr Lieferwagen</span><h2>Wir zoomen rein.<br><span class="grad">Und analysieren sofort.</span></h2></div>
 <div class="hud" id="hud"><div class="scan"></div><i class="cr tl"></i><i class="cr tr"></i><i class="cr bl"></i><i class="cr br"></i>
@@ -505,8 +505,7 @@ var dz=document.getElementById('dz'),dv=document.getElementById('dzv'),dt=docume
 function dzp(){var r=dz.getBoundingClientRect(),h=dz.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
 function dzf(){var p=dzp(),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;dv.style.transform='scale('+(1+e*.3)+')';dt.style.opacity=Math.max(0,1-p*8);du.style.width=(p*100)+'%'}
 addEventListener('scroll',dzf,{passive:true});dzf();
-var fc=document.createElement('canvas');fc.width=64;fc.height=36;var fx=fc.getContext('2d',{willReadFrequently:true}),fpos=50;
-setInterval(function(){if(innerWidth>=760||dv.readyState<2||dz.getBoundingClientRect().bottom<0||dz.getBoundingClientRect().top>innerHeight)return;try{fx.drawImage(dv,0,0,64,36);var d=fx.getImageData(0,0,64,36).data,sx=0,n=0;for(var i=0;i<d.length;i+=4){if(d[i]>185&&d[i+1]>185&&d[i+2]>185){sx+=(i/4)%64;n++}}if(n>12){var u=sx/n/63,bw=dv.clientWidth,bh=dv.clientHeight,iw=dv.videoWidth*(bh/dv.videoHeight),x=iw>bw?Math.min(100,Math.max(0,(u*iw-bw/2)/(iw-bw)*100)):50;fpos+=(x-fpos)*.35;dv.style.objectPosition=fpos.toFixed(1)+'% 50%';dv.style.transformOrigin=fpos.toFixed(1)+'% 50%'}}catch(e){}},120);
+var dzc=document.getElementById('dzc'),dzx=dzc.getContext('2d');setInterval(function(){if(innerWidth>=760||dv.readyState<2)return;var r=dz.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;try{dzx.drawImage(dv,0,0,64,36)}catch(e){}},150);
 // Rundumfahrt Dienstwagen
 var orb=document.getElementById('orb'),ov=document.getElementById('orv'),og=orb.querySelectorAll('.otags b'),tgt=0,cur=0,run=false;
 function orf(){var r=orb.getBoundingClientRect(),h=orb.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/h));tgt=p;[].forEach.call(og,function(b){b.classList.toggle('on',p>=+b.dataset.a&&p<+b.dataset.b)});if(!run){run=true;requestAnimationFrame(tick)}}
