@@ -271,15 +271,6 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  <div class="ikg"><div class="ikc ikx"><span>Externe Flottenmanagement-Anbieter</span><b>mehrere 1.000 €</b><em>pro Jahr</em></div><div class="ikc iky"><span>Bei uns – für versicherte Kunden</span><b>0 €</b><em>alles inklusive</em></div></div>
  <ul class="ikl"><li>Flottenportal</li><li>Statistikseite &amp; Schadenquote tagesaktuell</li><li>Digitale Schadenbearbeitung</li><li>Schadenmeldung per QR in 12 Sprachen</li><li>Schadenservice mit Partnerwerkstätten</li><li>Fuhrparkmanagement</li><li>Persönliche Flottenspezialisten</li></ul>
 </div></section>
-<section class="mls"><div class="w mlg"><div class="mlt"><div class="eb">Mehrsprachige Schadenmeldung <span class="free">KOSTENLOS</span></div>
- <h2>Ihre Fahrer melden<br><span class="grd2">in ihrer Sprache.</span></h2>
- <p class="sub">Schadenmeldung per QR-Code in <b>12 Sprachen</b> – weitere auf Anfrage. Ihr Fahrer füllt alles in seiner Muttersprache aus, mit Fotos direkt vom Unfallort. <b>Bei uns kommt alles automatisch auf Deutsch an.</b> Keine Missverständnisse, keine Verzögerung.</p>
- <div class="mlc"><span data-t="Schaden melden">🇩🇪 Deutsch</span><span data-t="Raportează dauna">🇷🇴 Română</span><span data-t="Съобщете за щета">🇧🇬 Български</span><span data-t="Kár bejelentése">🇭🇺 Magyar</span><span data-t="Raporto dëmin">🇦🇱 Shqip</span><span data-t="Zgłoś szkodę">🇵🇱 Polski</span><span data-t="Prijavi štetu">🇭🇷 Hrvatski</span><span data-t="Hasar bildir">🇹🇷 Türkçe</span><span data-t="Report damage">🇬🇧 English</span><span data-t="Segnala il danno">🇮🇹 Italiano</span><span data-t="Notificar el daño">🇪🇸 Español</span><span data-t="Comunicar o sinistro">🇵🇹 Português</span></div>
- <a class="btn" href="/schadensbericht/?f=aro2tdogektdye" target="_blank" rel="noopener">Test-Schadenmeldung ausprobieren →</a></div>
- <div class="mlv"><div class="mph"><div class="mpt"><span class="mqr">▦ QR</span><b id="mlh">Schaden melden</b><small id="mll">🇩🇪 Deutsch</small></div><div class="mpl"></div><div class="mpl s"></div><div class="mpl"></div><div class="mpb">📸 Fotos hochladen</div></div>
-  <div class="mar">→</div>
-  <div class="mof"><span class="mok">✓ Eingang auf Deutsch</span><b>S-2027-0042 · Auffahrunfall</b><p>Automatisch übersetzt – direkt bei Ihrem Schadenteam.</p></div></div>
-</div></section>
 <section class="dz" id="dz"><div class="dzs"><canvas id="dzc" width="64" height="36"></canvas><video class="vbg" id="dzv" src="<?php echo $fv; ?>px3151461.mp4" autoplay muted loop playsinline preload="auto"></video>
  <div class="vsh"></div>
  <div class="dzt" id="dzt"><span class="pill">Ihr Lieferwagen</span><h2>Wir zoomen rein.<br><span class="grad">Und analysieren sofort.</span></h2></div>
@@ -326,6 +317,15 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
    <button type="button" class="btn" id="fbgo" style="width:100%;margin-top:14px">Mit dieser Flotte kostenlos anmelden →</button>
   </div>
  </div>
+</div></section>
+<section class="mls"><div class="w mlg"><div class="mlt"><div class="eb">Mehrsprachige Schadenmeldung <span class="free">KOSTENLOS</span></div>
+ <h2>Ihre Fahrer melden<br><span class="grd2">in ihrer Sprache.</span></h2>
+ <p class="sub">Schadenmeldung per QR-Code in <b>12 Sprachen</b> – weitere auf Anfrage. Ihr Fahrer füllt alles in seiner Muttersprache aus, mit Fotos direkt vom Unfallort. <b>Bei uns kommt alles automatisch auf Deutsch an.</b> Keine Missverständnisse, keine Verzögerung.</p>
+ <div class="mlc"><span data-t="Schaden melden">🇩🇪 Deutsch</span><span data-t="Raportează dauna">🇷🇴 Română</span><span data-t="Съобщете за щета">🇧🇬 Български</span><span data-t="Kár bejelentése">🇭🇺 Magyar</span><span data-t="Raporto dëmin">🇦🇱 Shqip</span><span data-t="Zgłoś szkodę">🇵🇱 Polski</span><span data-t="Prijavi štetu">🇭🇷 Hrvatski</span><span data-t="Hasar bildir">🇹🇷 Türkçe</span><span data-t="Report damage">🇬🇧 English</span><span data-t="Segnala il danno">🇮🇹 Italiano</span><span data-t="Notificar el daño">🇪🇸 Español</span><span data-t="Comunicar o sinistro">🇵🇹 Português</span></div>
+ <a class="btn" href="/schadensbericht/?f=aro2tdogektdye" target="_blank" rel="noopener">Test-Schadenmeldung ausprobieren →</a></div>
+ <div class="mlv"><div class="mph"><div class="mpt"><span class="mqr">▦ QR</span><b id="mlh">Schaden melden</b><small id="mll">🇩🇪 Deutsch</small></div><div class="mpl"></div><div class="mpl s"></div><div class="mpl"></div><div class="mpb">📸 Fotos hochladen</div></div>
+  <div class="mar">→</div>
+  <div class="mof"><span class="mok">✓ Eingang auf Deutsch</span><b>S-2027-0042 · Auffahrunfall</b><p>Automatisch übersetzt – direkt bei Ihrem Schadenteam.</p></div></div>
 </div></section>
 <section class="cc" id="cc"><div class="ccs"><video id="ccv" src="<?php echo $fv; ?>px7682763.mp4" autoplay muted loop playsinline preload="metadata"></video><div class="ccsh"></div>
  <div class="ccl"><span class="dot"></span> Anruf beim Geschädigten · <b id="cct">00:00</b></div>
