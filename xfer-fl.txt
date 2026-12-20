@@ -186,7 +186,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .dot{width:9px;height:9px;border-radius:50%;background:#10b39b;animation:blink 1s infinite}
 .hr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eef2f7;font-size:14px;opacity:0;transform:translateX(-10px);transition:all .35s}.hr.on{opacity:1;transform:none}.hr span{color:var(--mu)}.hr b{font-weight:800}.hr b.ok{color:#0b8a77}
 .hr{max-height:0;padding:0!important;overflow:hidden;border-top-color:transparent}.hr.on{max-height:60px;padding:7px 0!important;border-top-color:#eef2f7}.hr b{white-space:nowrap}.hr span{white-space:nowrap}
-@media(max-width:759px){#dzv{object-position:28% 50%}.hp{top:auto;bottom:92px;left:12px;right:12px;max-width:none;padding:10px 14px;border-radius:16px}.hh b{font-size:14px}.hr{font-size:13px}.cr{width:26px;height:26px;border-width:2px}.cr.tl,.cr.bl{left:12%}.cr.tr,.cr.br{right:12%}.cr.tl,.cr.tr{top:14%}.cr.bl,.cr.br{bottom:48%}}
+@media(max-width:759px){#dzv{transition:object-position .3s linear}.hp{top:auto;bottom:92px;left:12px;right:12px;max-width:none;padding:10px 14px;border-radius:16px}.hh b{font-size:14px}.hr{font-size:13px}.cr{width:26px;height:26px;border-width:2px}.cr.tl,.cr.bl{left:12%}.cr.tr,.cr.br{right:12%}.cr.tl,.cr.tr{top:14%}.cr.bl,.cr.br{bottom:48%}}
 @media(min-width:760px){.hp{left:40px;top:100px}}
 .zp{position:relative;height:400vh;padding:0!important;background:linear-gradient(180deg,#f4f8fd,#eaf2ff)}.zps{position:sticky;top:58px;height:calc(100svh - 58px);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 14px 90px;gap:14px}
 .zph{width:100%;max-width:1100px}.zph h2{font-size:clamp(28px,7.5vw,60px);line-height:1;letter-spacing:-.04em;margin:10px 0 0;font-weight:900}
@@ -205,10 +205,10 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .kp4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.kp4 p{margin:0;background:#fff;border-radius:16px;padding:10px 12px;font-size:12px;color:var(--mu)}.kp4 b{display:block;font-size:24px;font-weight:900;color:var(--ink)}
 .ch p{margin:8px 0;padding:9px 12px;border-radius:14px;font-size:13px;max-width:85%}.ch .l{background:#eef3f9}.ch .l b{display:block;font-size:11px;color:#0a6cff}.ch .r{background:#0a6cff;color:#fff;margin-left:auto}
 .orb{position:relative;height:300vh;padding:0!important;background:#dbe8f7}.orbs{position:sticky;top:0;height:100svh;overflow:hidden}
-#orv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:linear-gradient(180deg,#dbe8f7,#f4f8fd)}
+#orv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#orc{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(22px) saturate(1.1);opacity:.9;display:none}
 .orh{position:absolute;left:18px;right:18px;top:76px}.orh h2{font-size:clamp(30px,8vw,64px);line-height:1;letter-spacing:-.04em;margin:10px 0 0;font-weight:900}
 .otags{position:absolute;left:18px;right:18px;bottom:96px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.otags b{background:rgba(255,255,255,.95);color:#0b6b5c;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800;box-shadow:0 14px 30px -12px rgba(6,30,80,.5);display:none;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}.otags b.on{display:inline-block}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:none}}
-@media(max-width:759px){#orv{object-fit:contain}}@media(min-width:760px){.orh{left:40px;top:100px}.otags{left:40px;bottom:50px}.otags b{font-size:17px}}
+@media(max-width:759px){#orc{display:block}#orv{object-fit:contain;transform:scale(1.18)}.orh{top:70px}}@media(min-width:760px){.orh{left:40px;top:100px}.otags{left:40px;bottom:50px}.otags b{font-size:17px}}
 
 .zpc{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#0a6cff;color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(6,30,80,.6);transition:opacity .3s}
 @media(min-width:760px){.dev{width:min(100%,460px)}.zpc{bottom:40px;font-size:16px}}
@@ -276,7 +276,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  <div class="svd" id="svd"><i></i><i></i><i></i><i></i></div>
 </div></section>
 
-<section class="orb" id="orb"><div class="orbs"><video id="orv" src="<?php echo $fv; ?>car-orbit.mp4" muted playsinline preload="auto"></video>
+<section class="orb" id="orb"><div class="orbs"><canvas id="orc" width="64" height="36"></canvas><video id="orv" src="<?php echo $fv; ?>car-orbit.mp4" muted playsinline preload="auto"></video>
  <div class="orh"><span class="pill">Einmal rundherum</span><h2>Jedes Fahrzeug.<br><span class="grad">Rundum versichert.</span></h2></div>
  <div class="otags"><b data-a=".04" data-b=".34">✓ Kfz-Haftpflicht</b><b data-a=".12" data-b=".34">✓ Glas &amp; Scheinwerfer – Teilkasko</b><b data-a=".36" data-b="1.1">✓ Vollkasko</b><b data-a=".46" data-b="1.1">✓ Schutzbrief – Pannenhilfe</b><b data-a=".7" data-b="1.1">✓ Schadenmeldung per QR</b><b data-a=".82" data-b="1.1">✓ Im Flottenportal – kostenlos</b></div>
 </div></section>
@@ -505,9 +505,12 @@ var dz=document.getElementById('dz'),dv=document.getElementById('dzv'),dt=docume
 function dzp(){var r=dz.getBoundingClientRect(),h=dz.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
 function dzf(){var p=dzp(),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;dv.style.transform='scale('+(1+e*.3)+')';dt.style.opacity=Math.max(0,1-p*8);du.style.width=(p*100)+'%'}
 addEventListener('scroll',dzf,{passive:true});dzf();
+var fc=document.createElement('canvas');fc.width=64;fc.height=36;var fx=fc.getContext('2d',{willReadFrequently:true}),fpos=50;
+setInterval(function(){if(innerWidth>=760||dv.readyState<2||dz.getBoundingClientRect().bottom<0||dz.getBoundingClientRect().top>innerHeight)return;try{fx.drawImage(dv,0,0,64,36);var d=fx.getImageData(0,0,64,36).data,sx=0,n=0;for(var i=0;i<d.length;i+=4){if(d[i]>185&&d[i+1]>185&&d[i+2]>185){sx+=(i/4)%64;n++}}if(n>12){var x=sx/n/63*100;fpos+=(x-fpos)*.35;dv.style.objectPosition=fpos.toFixed(1)+'% 50%';dv.style.transformOrigin=fpos.toFixed(1)+'% 50%'}}catch(e){}},120);
 // Rundumfahrt Dienstwagen
 var orb=document.getElementById('orb'),ov=document.getElementById('orv'),og=orb.querySelectorAll('.otags b'),tgt=0,cur=0,run=false;
 function orf(){var r=orb.getBoundingClientRect(),h=orb.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/h));tgt=p;[].forEach.call(og,function(b){b.classList.toggle('on',p>=+b.dataset.a&&p<+b.dataset.b)});if(!run){run=true;requestAnimationFrame(tick)}}
+var oc=document.getElementById('orc'),ocx=oc.getContext('2d');ov.addEventListener('seeked',function(){if(innerWidth<760)try{ocx.drawImage(ov,0,0,64,36)}catch(x){}});ov.addEventListener('loadeddata',function(){try{ocx.drawImage(ov,0,0,64,36)}catch(x){}});
 function tick(){cur+=(tgt-cur)*.18;var d=ov.duration||10;if(ov.readyState>=1){var t=Math.min(d-.05,cur*d);if(Math.abs(ov.currentTime-t)>.02)ov.currentTime=t}if(Math.abs(tgt-cur)>.001)requestAnimationFrame(tick);else run=false}
 function prime(){ov.play().then(function(){ov.pause();orf()}).catch(function(){});removeEventListener('touchstart',prime);removeEventListener('scroll',prime)}
 addEventListener('touchstart',prime,{passive:true});addEventListener('scroll',prime,{passive:true});addEventListener('scroll',orf,{passive:true});ov.addEventListener('loadedmetadata',orf);orf();
