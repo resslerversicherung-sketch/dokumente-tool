@@ -98,7 +98,7 @@ function efv_fl_html($muster) {
   ob_start(); ?>
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ERGO FAST LANE für Flotten – Flottenportal &amp; Schadenstatistik</title>
-<meta name="description" content="Melden Sie Ihre Flotte zur ERGO FAST LANE an: eigenes Flottenportal, Schadenstatistik, Schadenmeldung in 11 Sprachen und persönliche Flottenspezialisten – kostenlos und unverbindlich.">
+<meta name="description" content="Melden Sie Ihre Flotte zur ERGO FAST LANE an: eigenes Flottenportal, Schadenstatistik, Schadenmeldung in 12 Sprachen und persönliche Flottenspezialisten – kostenlos und unverbindlich.">
 <?php if ($muster) echo '<meta name="robots" content="noindex,nofollow">'; ?>
 <meta property="og:type" content="website"><meta property="og:url" content="<?php echo $url; ?>">
 <meta property="og:title" content="ERGO FAST LANE für Flotten"><meta property="og:description" content="Ihre Flotte. Ein Portal. Volle Kontrolle. Jetzt kostenlos anmelden.">
@@ -349,7 +349,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
     <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><div><b>Schäden live verfolgen</b><span>Jede Meldung mit Status, Nachrichten und Dokumenten – Sie sehen immer den aktuellen Stand.</span></div></li>
     <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13h18M5 13l2-6h10l2 6v5H5z M7 18v2m10-2v2"/></svg></div><div><b>Fuhrpark verwalten</b><span>Fahrzeuge an- und abmelden, Umfang wählen (Haftpflicht, Teil- oder Vollkasko), Dauer-eVB immer griffbereit.</span></div></li>
     <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z M4 9h16 M9 4v16"/></svg></div><div><b>Digitale Post &amp; Verträge</b><span>Rahmenvertrag, Beitragsrechnungen und Bedingungen jederzeit abrufbar – mit Benachrichtigung bei Neuem.</span></div></li>
-    <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 3h6m-3-3v6"/></svg></div><div><b>Schadenmeldung per QR-Code</b><span>Fahrer melden Schäden in 2 Minuten am Handy – in 11 Sprachen. Inklusive Visitenkarte fürs Handschuhfach.</span></div></li>
+    <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 3h6m-3-3v6"/></svg></div><div><b>Schadenmeldung per QR-Code</b><span>Fahrer melden Schäden in 2 Minuten am Handy – in 12 Sprachen. Inklusive Visitenkarte fürs Handschuhfach.</span></div></li>
    </ul>
   </div>
   <div class="panel">
