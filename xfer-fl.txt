@@ -218,7 +218,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .ikx{background:#f1f4f8;color:#5b6b82}.ikx b{font-size:clamp(20px,5.2vw,36px)!important;white-space:nowrap}.ikx b{text-decoration:line-through;text-decoration-thickness:3px;color:#8a97aa}.iky{background:linear-gradient(135deg,#0a6cff,#10b39b);color:#fff}
 .ikl{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ikl li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15.5px}.ikl li:before{content:"✓";flex:0 0 24px;height:24px;border-radius:50%;background:#e3f8f3;color:#0b8a77;display:grid;place-items:center;font-weight:900;font-size:13px}.ikl li:after{content:"kostenlos";margin-left:auto;font-size:11.5px;font-weight:800;color:#0b8a77;background:#e3f8f3;border-radius:99px;padding:3px 9px}
 @media(min-width:900px){.ikl{grid-template-columns:1fr 1fr;column-gap:30px}.ikg{max-width:720px}}
-.ml{background:linear-gradient(180deg,#eef5ff,#fff)}.mlg{display:grid;gap:26px;align-items:center}.ml h2{font-size:clamp(30px,7.5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:8px 0 10px;font-weight:900}
+.mls{background:linear-gradient(180deg,#eef5ff,#fff)}.mlg{display:grid;gap:26px;align-items:center}.mls h2{font-size:clamp(30px,7.5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:8px 0 10px;font-weight:900}
 .mlc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px}.mlc span{background:#fff;border:1px solid #e3eaf3;border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:700;transition:all .3s}.mlc span.on{background:#0a6cff;border-color:#0a6cff;color:#fff;transform:scale(1.08)}
 .mlv{display:flex;flex-direction:column;align-items:center;gap:8px}.mph{width:min(280px,80vw);background:#fff;border-radius:30px;padding:18px;box-shadow:0 0 0 2px #dbe5f1,0 30px 60px -30px rgba(10,60,140,.5)}
 .mpt{text-align:center;padding:6px 0 14px}.mqr{display:inline-block;font-size:11px;font-weight:800;background:#eef5ff;color:#0a6cff;border-radius:8px;padding:3px 8px;margin-bottom:8px}.mpt b{display:block;font-size:22px;letter-spacing:-.02em;min-height:30px;transition:opacity .25s}.mpt small{color:var(--mu);font-weight:600}
@@ -269,9 +269,9 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 <section class="inkl"><div class="w"><div class="eb">Alles inklusive</div><h2>Sie zahlen nur Ihre<br><span class="grd2">Versicherungsbeiträge.</span></h2>
  <p class="sub">Alle Services sind für Sie <b>kostenlos mit inbegriffen</b>. Bei externen Flottenmanagement-Anbietern kosten solche Leistungen oft <b>mehrere tausend Euro im Jahr</b>.</p>
  <div class="ikg"><div class="ikc ikx"><span>Externe Flottenmanagement-Anbieter</span><b>mehrere 1.000 €</b><em>pro Jahr</em></div><div class="ikc iky"><span>Bei uns – für versicherte Kunden</span><b>0 €</b><em>alles inklusive</em></div></div>
- <ul class="ikl"><li>Flottenportal</li><li>Statistikseite &amp; Schadenquote tagesaktuell</li><li>Digitale Schadenbearbeitung</li><li>Schadenmeldung per QR in 12 Sprachen</li><li>Schadenservice mit Partnerwerkstätten</li><li>Persönliche Flottenspezialisten</li></ul>
+ <ul class="ikl"><li>Flottenportal</li><li>Statistikseite &amp; Schadenquote tagesaktuell</li><li>Digitale Schadenbearbeitung</li><li>Schadenmeldung per QR in 12 Sprachen</li><li>Schadenservice mit Partnerwerkstätten</li><li>Fuhrparkmanagement</li><li>Persönliche Flottenspezialisten</li></ul>
 </div></section>
-<section class="ml"><div class="w mlg"><div class="mlt"><div class="eb">Mehrsprachige Schadenmeldung <span class="free">KOSTENLOS</span></div>
+<section class="mls"><div class="w mlg"><div class="mlt"><div class="eb">Mehrsprachige Schadenmeldung <span class="free">KOSTENLOS</span></div>
  <h2>Ihre Fahrer melden<br><span class="grd2">in ihrer Sprache.</span></h2>
  <p class="sub">Schadenmeldung per QR-Code in <b>12 Sprachen</b> – weitere auf Anfrage. Ihr Fahrer füllt alles in seiner Muttersprache aus, mit Fotos direkt vom Unfallort. <b>Bei uns kommt alles automatisch auf Deutsch an.</b> Keine Missverständnisse, keine Verzögerung.</p>
  <div class="mlc"><span data-t="Schaden melden">🇩🇪 Deutsch</span><span data-t="Raportează dauna">🇷🇴 Română</span><span data-t="Съобщете за щета">🇧🇬 Български</span><span data-t="Kár bejelentése">🇭🇺 Magyar</span><span data-t="Raporto dëmin">🇦🇱 Shqip</span><span data-t="Zgłoś szkodę">🇵🇱 Polski</span><span data-t="Prijavi štetu">🇭🇷 Hrvatski</span><span data-t="Hasar bildir">🇹🇷 Türkçe</span><span data-t="Report damage">🇬🇧 English</span><span data-t="Segnala il danno">🇮🇹 Italiano</span><span data-t="Notificar el daño">🇪🇸 Español</span><span data-t="Comunicar o sinistro">🇵🇹 Português</span></div>
@@ -554,7 +554,7 @@ addEventListener('scroll',dzf,{passive:true});dzf();
 (function(){var cs=document.querySelectorAll('.mlc span'),h=document.getElementById('mlh'),l=document.getElementById('mll'),i=0,t=null;
 function show(k){[].forEach.call(cs,function(c,j){c.classList.toggle('on',j===k)});h.style.opacity=0;setTimeout(function(){h.textContent=cs[k].dataset.t;l.textContent=cs[k].textContent;h.style.opacity=1},200)}
 [].forEach.call(cs,function(c,j){c.style.cursor='pointer';c.onclick=function(){i=j;show(i)}});
-new IntersectionObserver(function(es){if(es[0].isIntersecting&&!t){show(0);t=setInterval(function(){i=(i+1)%cs.length;show(i)},1600)}},{threshold:.3}).observe(document.querySelector('.ml'))})();
+new IntersectionObserver(function(es){if(es[0].isIntersecting&&!t){show(0);t=setInterval(function(){i=(i+1)%cs.length;show(i)},1600)}},{threshold:.3}).observe(document.querySelector('.mls'))})();
 
 // Schadenservice: Zoom auf Agentin, Anruf-Timer, Leistungen automatisch
 var cc=document.getElementById('cc'),ccv=document.getElementById('ccv'),cct=document.getElementById('cct'),ccOn=false,ccT0=0;
