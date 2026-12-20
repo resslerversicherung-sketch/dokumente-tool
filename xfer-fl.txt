@@ -218,7 +218,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 </section>
 
 <section class="dz" id="dz"><div class="dzs"><video class="vbg" id="dzv" src="<?php echo $fv; ?>px3151461.mp4" autoplay muted loop playsinline preload="auto"></video>
- <video class="vbg" id="dzo" src="<?php echo $fv; ?>van-orbit2.mp4" muted playsinline preload="auto"></video><div class="vsh"></div>
+ <video class="vbg" id="dzo" src="<?php echo $fv; ?>car-orbit.mp4" muted playsinline preload="auto"></video><div class="vsh"></div>
  <div class="dzt" id="dzt"><span class="pill">Ihr Lieferwagen</span><h2>Wir zoomen rein.<br><span class="grad">Und analysieren sofort.</span></h2></div>
 <div class="hud" id="hud"><div class="scan"></div><i class="cr tl"></i><i class="cr tr"></i><i class="cr bl"></i><i class="cr br"></i>
   <div class="hp"><div class="hh"><span class="dot"></span><b id="hst">Analyse läuft …</b><em>Beispiel</em></div>
@@ -228,8 +228,8 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
    <div class="hr" data-a=".28"><span>Ø Schadenhöhe</span><b data-n="4162" data-s=" €">0</b></div>
    <div class="hr" data-a=".34"><span>Risikolevel</span><b class="ok">Level 1 – stabil</b></div>
   </div></div>
- <div class="dzt" id="dzt2" style="opacity:0"><span class="pill">Stopp – einmal rundherum</span></div>
- <div class="dtags" id="dtags"><b data-a=".5" data-b=".74" style="--x:6%;--y:16%">✓ Kfz-Haftpflicht</b><b data-a=".56" data-b=".74" style="--x:6%;--y:24%">✓ Glas &amp; Scheinwerfer – Teilkasko</b><b data-a=".76" data-b="1.1" style="--x:6%;--y:16%">✓ Vollkasko</b><b data-a=".82" data-b="1.1" style="--x:6%;--y:24%">✓ Schutzbrief – Pannenhilfe</b><b data-a=".88" data-b="1.1" style="--x:6%;--y:32%">✓ Schadenmeldung per QR</b><b data-a=".93" data-b="1.1" style="--x:6%;--y:40%">✓ Im Flottenportal – kostenlos</b></div>
+ <div class="dzt" id="dzt2" style="opacity:0"><span class="pill">Auch Ihre Dienstwagen – einmal rundherum</span></div>
+ <div class="dtags" id="dtags"><b data-a=".5" data-b=".66" style="--x:6%;--y:16%">✓ Kfz-Haftpflicht</b><b data-a=".55" data-b=".66" style="--x:6%;--y:24%">✓ Glas &amp; Scheinwerfer – Teilkasko</b><b data-a=".66" data-b="1.1" style="--x:6%;--y:16%">✓ Vollkasko</b><b data-a=".74" data-b="1.1" style="--x:6%;--y:24%">✓ Schutzbrief – Pannenhilfe</b><b data-a=".86" data-b="1.1" style="--x:6%;--y:32%">✓ Schadenmeldung per QR</b><b data-a=".93" data-b="1.1" style="--x:6%;--y:40%">✓ Im Flottenportal – kostenlos</b></div>
  <div class="dzbar"><u id="dzu"></u></div>
 </div></section>
 
@@ -480,7 +480,7 @@ function dzf(){var p=dzp(),f=Math.min(1,Math.max(0,(p-.4)/.08)),q=Math.min(1,p/.
  dov.style.opacity=f;dt2.style.opacity=f;du.style.width=(p*100)+'%';
  [].forEach.call(dg,function(b){b.classList.toggle('on',p>=+b.dataset.a&&p<+b.dataset.b)});
  tgt=Math.min(1,Math.max(0,(p-.46)/.5));if(!run){run=true;requestAnimationFrame(tick)}}
-function tick(){cur+=(tgt-cur)*.18;var d=dov.duration||7;if(dov.readyState>=1){var t=Math.min(d-.05,cur*d);if(Math.abs(dov.currentTime-t)>.02)dov.currentTime=t}if(Math.abs(tgt-cur)>.001)requestAnimationFrame(tick);else run=false}
+function tick(){cur+=(tgt-cur)*.18;var d=dov.duration||10;if(dov.readyState>=1){var t=Math.min(d-.05,cur*d);if(Math.abs(dov.currentTime-t)>.02)dov.currentTime=t}if(Math.abs(tgt-cur)>.001)requestAnimationFrame(tick);else run=false}
 function prime(){dov.play().then(function(){dov.pause();dzf()}).catch(function(){});removeEventListener('touchstart',prime);removeEventListener('scroll',prime)}
 addEventListener('touchstart',prime,{passive:true});addEventListener('scroll',prime,{passive:true});
 addEventListener('scroll',dzf,{passive:true});dov.addEventListener('loadedmetadata',dzf);dzf();
