@@ -164,8 +164,8 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .vbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,60,140,.25) 0%,rgba(10,50,120,.1) 40%,rgba(6,30,80,.78) 100%)}.vsh.dark{background:linear-gradient(180deg,rgba(6,30,80,.35),rgba(6,30,80,.7))}
 .vhc{position:relative;width:100%;box-sizing:border-box;padding-bottom:max(110px,env(safe-area-inset-bottom));padding-top:120px}
-.vt{font-size:clamp(40px,11.5vw,104px);line-height:.95;letter-spacing:-.045em;margin:14px 0 14px;font-weight:900;color:#fff}.vt span{display:block;animation:rise .9s cubic-bezier(.2,.9,.2,1) both}.vt span:nth-child(2){animation-delay:.12s}.vt span:nth-child(3){animation-delay:.24s}
-.grad{background:linear-gradient(90deg,#8fc1ff,#6ef0d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vt{font-size:clamp(38px,min(11vw,8.2vh),92px);line-height:1;overflow-wrap:break-word;letter-spacing:-.045em;margin:14px 0 14px;font-weight:900;color:#fff}.vt span{display:block;padding-bottom:.08em;animation:rise .9s cubic-bezier(.2,.9,.2,1) both}.vt span:nth-child(2){animation-delay:.12s}.vt span:nth-child(3){animation-delay:.24s}
+.grad{background:linear-gradient(90deg,#8fc1ff,#6ef0d6);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.14em;margin-bottom:-.14em}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 .vh .lead{color:#e6f0ff;max-width:560px;animation:rise .9s .35s both}.vh .hb{animation:rise .9s .45s both}
 .hb{display:flex;gap:10px;flex-wrap:wrap}.btn.glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(8px)}
@@ -213,7 +213,12 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .fs.in .ga{stroke-dasharray:38 100}.fs.in .bars u{height:var(--h)}.hb2 b:after{width:0;transition:width 1.1s .3s cubic-bezier(.2,.9,.2,1)}.fs.in .hb2 b:after{width:var(--w)}
 .fsc .gauge{width:240px}.fsc .gauge b{font-size:40px}.fsc .bars{height:120px}.fsc .kp4{margin:0}.fsc .kp4 p{box-shadow:0 1px 0 #e6edf6}
 @media(min-width:900px){.fs{padding:110px 0!important}.fsg{grid-template-columns:1fr 1fr;gap:60px}.fs.alt .fst{order:2}}
-@keyframes blink{50%{opacity:.25}}.cc{position:relative;height:220vh;padding:0!important;background:#0b2a55}.ccs{position:sticky;top:0;height:100svh;overflow:hidden}
+@keyframes blink{50%{opacity:.25}}.inkl{background:#fff}.inkl h2{font-size:clamp(30px,7.5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:8px 0 10px;font-weight:900}.grd2{background:linear-gradient(90deg,#0a6cff,#10b39b);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+.ikg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.ikc{border-radius:20px;padding:16px}.ikc span{display:block;font-size:12.5px;font-weight:700;line-height:1.3}.ikc b{display:block;font-size:clamp(26px,7vw,44px);font-weight:900;letter-spacing:-.03em;margin:6px 0 2px}.ikc em{font-style:normal;font-size:13px}
+.ikx{background:#f1f4f8;color:#5b6b82}.ikx b{text-decoration:line-through;text-decoration-thickness:3px;color:#8a97aa}.iky{background:linear-gradient(135deg,#0a6cff,#10b39b);color:#fff}
+.ikl{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ikl li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15.5px}.ikl li:before{content:"✓";flex:0 0 24px;height:24px;border-radius:50%;background:#e3f8f3;color:#0b8a77;display:grid;place-items:center;font-weight:900;font-size:13px}.ikl li:after{content:"kostenlos";margin-left:auto;font-size:11.5px;font-weight:800;color:#0b8a77;background:#e3f8f3;border-radius:99px;padding:3px 9px}
+@media(min-width:900px){.ikl{grid-template-columns:1fr 1fr;column-gap:30px}.ikg{max-width:720px}}
+.cc{position:relative;height:220vh;padding:0!important;background:#0b2a55}.ccs{position:sticky;top:0;height:100svh;overflow:hidden}
 #ccv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 40%;transform-origin:58% 35%;will-change:transform}
 .ccsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,30,80,.55) 0%,rgba(6,30,80,.15) 55%,rgba(6,30,80,0) 100%)}
 .ccl{position:absolute;top:76px;left:18px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;box-shadow:0 14px 30px -14px rgba(6,30,80,.6)}.ccl .dot{width:9px;height:9px;border-radius:50%;background:#10b39b;animation:blink 1s infinite}.ccl b{font-variant-numeric:tabular-nums}
@@ -221,6 +226,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .cc.in .ccb{opacity:1;transform:none}.ccb h2{font-size:clamp(28px,7.5vw,50px);line-height:1.02;letter-spacing:-.04em;margin:10px 0 8px;font-weight:900}.ccb p{margin:0 0 12px;color:var(--mu);font-size:15px;line-height:1.5}
 .ccx{display:flex;flex-wrap:wrap;gap:6px}.ccx span{background:#eef5ff;color:#0a3a8a;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;opacity:0;transform:scale(.8);transition:all .4s cubic-bezier(.2,1.4,.4,1)}.ccx span.on{opacity:1;transform:none}
 .ccr{margin-top:12px;background:linear-gradient(90deg,#0a6cff,#10b39b);color:#fff;font-weight:800;border-radius:14px;padding:11px 14px;font-size:14.5px;opacity:0;transform:translateY(10px);transition:all .5s}.ccr.on{opacity:1;transform:none}
+@media(max-width:759px){#ccv{object-position:62% 30%}.ccb{padding:14px;bottom:84px}.ccb h2{font-size:25px;margin:8px 0 6px}.ccb p{font-size:13.5px;margin-bottom:9px}.ccx{gap:5px}.ccx span{font-size:12px;padding:5px 9px}.ccr{font-size:13px;padding:9px 12px;margin-top:9px}}
 @media(min-width:760px){.ccl{top:100px;left:40px}.ccb{left:40px;right:auto;bottom:60px;max-width:520px;padding:26px}.ccx span{font-size:14.5px}}
 .orb{position:relative;height:300vh;padding:0!important;background:#dbe8f7}.orbs{position:sticky;top:0;height:100svh;overflow:hidden}
 #orv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#orc{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(22px) saturate(1.1);opacity:.9;display:none}
@@ -247,12 +253,17 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  <div class="w vhc">
   <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>FAST LANE</span>
   <h1 class="vt"><span>Flotten&shy;versicherung.</span><span class="grad">Neu gedacht.</span></h1>
-  <p class="lead">Mit unserem Flottenportal: digitale Schadenbearbeitung, genaue Schadenstatistik und Schadenquote – <b>tagesaktuell</b>, damit Sie rechtzeitig handeln können. Für versicherte Kunden <b>komplett kostenlos</b>.</p>
+  <p class="lead">Mit unserem Flottenportal: digitale Schadenbearbeitung, genaue Schadenstatistik und Schadenquote – <b>tagesaktuell</b>, damit Sie rechtzeitig handeln können. Sie zahlen <b>nur Ihre Versicherungsbeiträge</b> – alle Services sind <b>kostenlos inklusive</b>.</p>
   <div class="hb"><a class="btn" href="#anmelden">Kostenlos anmelden →</a><a class="btn glass" href="#dz">Ansehen ↓</a></div>
   <div class="ticker"><div><span>✓ Flottenportal kostenlos</span><span>✓ Digitale Schadenbearbeitung</span><span>✓ Schadenquote tagesaktuell</span><span>✓ Persönliche Flottenspezialisten</span><span>✓ Kostenloser Statistik-Check</span><span>✓ Flottenportal kostenlos</span><span>✓ Digitale Schadenbearbeitung</span><span>✓ Schadenquote tagesaktuell</span><span>✓ Persönliche Flottenspezialisten</span><span>✓ Kostenloser Statistik-Check</span></div></div>
  </div>
 </section>
 
+<section class="inkl"><div class="w"><div class="eb">Alles inklusive</div><h2>Sie zahlen nur Ihre<br><span class="grd2">Versicherungsbeiträge.</span></h2>
+ <p class="sub">Alle Services sind für Sie <b>kostenlos mit inbegriffen</b>. Bei externen Flottenmanagement-Anbietern kosten solche Leistungen oft <b>mehrere tausend Euro im Jahr</b>.</p>
+ <div class="ikg"><div class="ikc ikx"><span>Externe Flottenmanagement-Anbieter</span><b>mehrere 1.000 €</b><em>pro Jahr</em></div><div class="ikc iky"><span>Bei uns – für versicherte Kunden</span><b>0 €</b><em>alles inklusive</em></div></div>
+ <ul class="ikl"><li>Flottenportal</li><li>Statistikseite &amp; Schadenquote tagesaktuell</li><li>Digitale Schadenbearbeitung</li><li>Schadenmeldung per QR in vielen Sprachen</li><li>Schadenservice mit Partnerwerkstätten</li><li>Persönliche Flottenspezialisten</li></ul>
+</div></section>
 <section class="dz" id="dz"><div class="dzs"><canvas id="dzc" width="64" height="36"></canvas><video class="vbg" id="dzv" src="<?php echo $fv; ?>px3151461.mp4" autoplay muted loop playsinline preload="auto"></video>
  <div class="vsh"></div>
  <div class="dzt" id="dzt"><span class="pill">Ihr Lieferwagen</span><h2>Wir zoomen rein.<br><span class="grad">Und analysieren sofort.</span></h2></div>
@@ -311,7 +322,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 </div></section>
 
 
-<div style="background:linear-gradient(90deg,var(--r),var(--t));color:#fff;text-align:center;font-weight:700;font-size:15.5px;padding:14px 18px">✓ Flottenportal, Statistikseite, Schadenmeldung &amp; alle Services – für versicherte Kunden komplett kostenlos</div>
+<div style="background:linear-gradient(90deg,var(--r),var(--t));color:#fff;text-align:center;font-weight:700;font-size:15.5px;padding:14px 18px">✓ Sie zahlen nur Ihre Versicherungsbeiträge – Flottenportal, Statistik, Schadenservice &amp; alle weiteren Leistungen sind kostenlos inklusive</div>
 <section id="portal"><div class="w">
  <div class="feat">
   <div>
