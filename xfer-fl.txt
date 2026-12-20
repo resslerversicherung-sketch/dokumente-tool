@@ -209,10 +209,19 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .fsg{display:grid;gap:22px;align-items:center}.fsn{display:block;font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1;background:linear-gradient(90deg,#0a6cff,#10b39b);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
 .fst h2{font-size:clamp(32px,8vw,56px);line-height:1.02;letter-spacing:-.04em;margin:10px 0 12px;font-weight:900}.fst .sub{font-size:17px}
 .fst,.fsc{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.2,.9,.2,1)}.fsc{transition-delay:.15s}.fs.in .fst,.fs.in .fsc{opacity:1;transform:none}
-.fsc{display:grid;gap:14px}.fsc .mc{opacity:1;margin:0;padding:18px;border-radius:22px;box-shadow:0 1px 0 #e6edf6,0 24px 50px -30px rgba(10,60,140,.45)}
+.fsc{display:grid;gap:14px;min-width:0}.fsg>*{min-width:0}.fsc .cs p{flex-wrap:wrap}.fsc .mc{opacity:1;margin:0;padding:18px;border-radius:22px;box-shadow:0 1px 0 #e6edf6,0 24px 50px -30px rgba(10,60,140,.45)}
 .fs.in .ga{stroke-dasharray:38 100}.fs.in .bars u{height:var(--h)}.hb2 b:after{width:0;transition:width 1.1s .3s cubic-bezier(.2,.9,.2,1)}.fs.in .hb2 b:after{width:var(--w)}
 .fsc .gauge{width:240px}.fsc .gauge b{font-size:40px}.fsc .bars{height:120px}.fsc .kp4{margin:0}.fsc .kp4 p{box-shadow:0 1px 0 #e6edf6}
 @media(min-width:900px){.fs{padding:110px 0!important}.fsg{grid-template-columns:1fr 1fr;gap:60px}.fs.alt .fst{order:2}}
+.cc{position:relative;height:220vh;padding:0!important;background:#0b2a55}.ccs{position:sticky;top:0;height:100svh;overflow:hidden}
+#ccv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 40%;transform-origin:58% 35%;will-change:transform}
+.ccsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,30,80,.55) 0%,rgba(6,30,80,.15) 55%,rgba(6,30,80,0) 100%)}
+.ccl{position:absolute;top:76px;left:18px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;box-shadow:0 14px 30px -14px rgba(6,30,80,.6)}.ccl .dot{width:9px;height:9px;border-radius:50%;background:#10b39b;animation:blink 1s infinite}.ccl b{font-variant-numeric:tabular-nums}
+.ccb{position:absolute;left:12px;right:12px;bottom:88px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-radius:22px;padding:18px;box-shadow:0 30px 60px -30px rgba(6,30,80,.7);opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.2,.9,.2,1)}
+.cc.in .ccb{opacity:1;transform:none}.ccb h2{font-size:clamp(28px,7.5vw,50px);line-height:1.02;letter-spacing:-.04em;margin:10px 0 8px;font-weight:900}.ccb p{margin:0 0 12px;color:var(--mu);font-size:15px;line-height:1.5}
+.ccx{display:flex;flex-wrap:wrap;gap:6px}.ccx span{background:#eef5ff;color:#0a3a8a;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;opacity:0;transform:scale(.8);transition:all .4s cubic-bezier(.2,1.4,.4,1)}.ccx span.on{opacity:1;transform:none}
+.ccr{margin-top:12px;background:linear-gradient(90deg,#0a6cff,#10b39b);color:#fff;font-weight:800;border-radius:14px;padding:11px 14px;font-size:14.5px;opacity:0;transform:translateY(10px);transition:all .5s}.ccr.on{opacity:1;transform:none}
+@media(min-width:760px){.ccl{top:100px;left:40px}.ccb{left:40px;right:auto;bottom:60px;max-width:520px;padding:26px}.ccx span{font-size:14.5px}}
 .orb{position:relative;height:300vh;padding:0!important;background:#dbe8f7}.orbs{position:sticky;top:0;height:100svh;overflow:hidden}
 #orv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#orc{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(22px) saturate(1.1);opacity:.9;display:none}
 .orh{position:absolute;left:18px;right:18px;top:76px}.orh h2{font-size:clamp(30px,8vw,64px);line-height:1;letter-spacing:-.04em;margin:10px 0 0;font-weight:900}
@@ -238,9 +247,9 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  <div class="w vhc">
   <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>FAST LANE</span>
   <h1 class="vt"><span>Flotten&shy;versicherung.</span><span class="grad">Neu gedacht.</span></h1>
-  <p class="lead">Mit unserem Flottenportal: digitale Schadenbearbeitung, genaue Schadenstatistik und Schadenquote – <b>monatsaktuell</b>, damit Sie rechtzeitig handeln können. Für versicherte Kunden <b>komplett kostenlos</b>.</p>
+  <p class="lead">Mit unserem Flottenportal: digitale Schadenbearbeitung, genaue Schadenstatistik und Schadenquote – <b>tagesaktuell</b>, damit Sie rechtzeitig handeln können. Für versicherte Kunden <b>komplett kostenlos</b>.</p>
   <div class="hb"><a class="btn" href="#anmelden">Kostenlos anmelden →</a><a class="btn glass" href="#dz">Ansehen ↓</a></div>
-  <div class="ticker"><div><span>✓ Flottenportal kostenlos</span><span>✓ Digitale Schadenbearbeitung</span><span>✓ Schadenquote monatsaktuell</span><span>✓ Persönliche Flottenspezialisten</span><span>✓ Kostenloser Statistik-Check</span><span>✓ Flottenportal kostenlos</span><span>✓ Digitale Schadenbearbeitung</span><span>✓ Schadenquote monatsaktuell</span><span>✓ Persönliche Flottenspezialisten</span><span>✓ Kostenloser Statistik-Check</span></div></div>
+  <div class="ticker"><div><span>✓ Flottenportal kostenlos</span><span>✓ Digitale Schadenbearbeitung</span><span>✓ Schadenquote tagesaktuell</span><span>✓ Persönliche Flottenspezialisten</span><span>✓ Kostenloser Statistik-Check</span><span>✓ Flottenportal kostenlos</span><span>✓ Digitale Schadenbearbeitung</span><span>✓ Schadenquote tagesaktuell</span><span>✓ Persönliche Flottenspezialisten</span><span>✓ Kostenloser Statistik-Check</span></div></div>
  </div>
 </section>
 
@@ -260,7 +269,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 
 
 <div id="zp"></div>
-<section class="fs"><div class="w fsg"><div class="fst"><span class="fsn">01</span><div class="eb">Statistikseite <span class="free">KOSTENLOS</span></div><h2>Ihre Schadenquote.<br><span class="grad">Monatsaktuell.</span></h2><p class="sub">Sie sehen jeden Monat, wo Ihre Flotte steht – mit Risikolevel und konkreten Empfehlungen, bevor es teuer wird.</p></div><div class="fsc"><div class="mc"><span class="ml">Schadenquote · Beispiel</span><div class="gauge"><svg viewBox="0 0 120 66"><path d="M10 60a50 50 0 0 1 100 0" fill="none" stroke="#e6edf6" stroke-width="12" stroke-linecap="round"/><path class="ga" d="M10 60a50 50 0 0 1 100 0" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" pathLength="100"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#10b39b"/><stop offset="1" stop-color="#0a6cff"/></linearGradient></defs></svg><b data-n="38" data-s=" %">0 %</b></div><span class="chip">Risikolevel 1 · stabil</span></div></div></div></section>
+<section class="fs"><div class="w fsg"><div class="fst"><span class="fsn">01</span><div class="eb">Statistikseite <span class="free">KOSTENLOS</span></div><h2>Ihre Schadenquote.<br><span class="grad">Tagesaktuell.</span></h2><p class="sub">Sie sehen jeden Tag, wo Ihre Flotte steht – mit Risikolevel und konkreten Empfehlungen, bevor es teuer wird.</p></div><div class="fsc"><div class="mc"><span class="ml">Schadenquote · Beispiel</span><div class="gauge"><svg viewBox="0 0 120 66"><path d="M10 60a50 50 0 0 1 100 0" fill="none" stroke="#e6edf6" stroke-width="12" stroke-linecap="round"/><path class="ga" d="M10 60a50 50 0 0 1 100 0" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" pathLength="100"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#10b39b"/><stop offset="1" stop-color="#0a6cff"/></linearGradient></defs></svg><b data-n="38" data-s=" %">0 %</b></div><span class="chip">Risikolevel 1 · stabil</span></div></div></div></section>
 <section class="fs alt"><div class="w fsg"><div class="fst"><span class="fsn">02</span><div class="eb">Statistikseite <span class="free">KOSTENLOS</span></div><h2>Wo entstehen<br><span class="grad">Ihre Schäden?</span></h2><p class="sub">Schäden je Monat, Schadenarten und die auffälligsten Fahrzeuge – damit Sie gezielt handeln können.</p></div><div class="fsc"><div class="mc"><span class="ml">Schäden je Monat</span><div class="bars"><u style="--h:64%"></u><u style="--h:36%"></u><u style="--h:8%"></u><u style="--h:92%"></u><u style="--h:36%"></u><u style="--h:64%"></u><u style="--h:8%"></u><u style="--h:36%"></u><u style="--h:64%"></u><u style="--h:8%"></u><u style="--h:36%"></u><u style="--h:8%"></u></div><div class="mx"><span>Jan</span><span>Dez</span></div></div><div class="mc"><span class="ml">Schadenarten</span><div class="hb2"><p>Fremdschaden<b style="--w:47%"></b><em>47 %</em></p><p>Eigenschaden<b style="--w:31%"></b><em>31 %</em></p><p>Glas<b style="--w:14%"></b><em>14 %</em></p><p>Wild<b style="--w:8%"></b><em>8 %</em></p></div></div></div></div></section>
 <section class="fs"><div class="w fsg"><div class="fst"><span class="fsn">03</span><div class="eb">Flottenportal <span class="free">KOSTENLOS</span></div><h2>Jeder Schaden.<br><span class="grad">Digital bearbeitet.</span></h2><p class="sub">Status live, Rückfragen direkt am Schaden und feste Ansprechpartner im Schadenteam – ohne Telefon-Pingpong.</p></div><div class="fsc"><div class="mc"><span class="ml">Aktuelle Schäden</span><div class="cs"><p><i>M-FL 2027</i>Auffahrunfall<b class="s1">Werkstatt</b></p><p><i>ED-FL 4410</i>Rangierschaden<b class="s2">Unterlagen fehlen</b></p></div></div><div class="mc"><span class="ml">Nachrichten</span><div class="ch"><p class="l"><b>Dorina · Schadenteam</b>ERGO hat die Kasko-Deckung bestätigt. Werkstatttermin Mo. 8:00 Uhr.</p><p class="r">Super, danke!</p></div></div></div></div></section>
 <section class="fs alt"><div class="w fsg"><div class="fst"><span class="fsn">04</span><div class="eb">Flottenportal <span class="free">KOSTENLOS</span></div><h2>Alle Unterlagen.<br><span class="grad">An einem Ort.</span></h2><p class="sub">Rechnungen, Verträge, Dauer-eVB und Ihr Fuhrpark – sicher im Portal, nur für Ihre Firma sichtbar.</p></div><div class="fsc"><div class="kp4"><p><b>2</b>offene Schäden</p><p><b>1</b>Unterlagen fehlen</p><p><b>1</b>in Regulierung</p><p><b>50</b>Fahrzeuge</p></div><div class="mc"><span class="ml">Digitale Post</span><div class="cs"><p><i>PDF</i>Beitragsrechnung 01.12.2026</p><p><i>PDF</i>Dauer-eVB · Rahmenvertrag</p><p><i>PDF</i>Fahrzeugschein M-FL 2027</p></div></div></div></div></section>
@@ -269,7 +278,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  <div class="svc">
   <div class="svk" data-i="0"><b>01</b><h3>Ihr Flottenportal</h3><p>Fahrzeuge, Verträge, Rechnungen und Schäden – alles an einem Ort, jederzeit abrufbar.</p><span class="free">KOSTENLOS</span></div>
   <div class="svk" data-i="1"><b>02</b><h3>Digitale Schadenbearbeitung</h3><p>Jeder Schaden läuft im Portal: Meldung, Fotos, Status, Dokumente – Sie sehen jederzeit, wo er steht.</p><span class="free">KOSTENLOS</span></div>
-  <div class="svk" data-i="2"><b>03</b><h3>Schadenquote monatsaktuell</h3><p>Genaue Schadenstatistik und Schadenquote jeden Monat neu – damit Sie handeln können, bevor es teuer wird.</p><span class="free">KOSTENLOS</span></div>
+  <div class="svk" data-i="2"><b>03</b><h3>Schadenquote tagesaktuell</h3><p>Genaue Schadenstatistik und Schadenquote jeden Tag aktuell – damit Sie handeln können, bevor es teuer wird.</p><span class="free">KOSTENLOS</span></div>
   <div class="svk" data-i="3"><b>04</b><h3>Schadenmeldung per QR-Code</h3><p>Ihre Fahrer melden Schäden in ihrer Sprache – direkt vom Unfallort, mit Fotos. Dazu feste Flottenspezialisten statt Callcenter.</p><span class="free">KOSTENLOS</span></div>
  </div>
  <div class="svd" id="svd"><i></i><i></i><i></i><i></i></div>
@@ -291,6 +300,16 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
   </div>
  </div>
 </div></section>
+<section class="cc" id="cc"><div class="ccs"><video id="ccv" src="<?php echo $fv; ?>px7682763.mp4" autoplay muted loop playsinline preload="metadata"></video><div class="ccsh"></div>
+ <div class="ccl"><span class="dot"></span> Anruf beim Geschädigten · <b id="cct">00:00</b></div>
+ <div class="ccb" id="ccb"><span class="pill">Unser Schadenservice</span>
+  <h2>Wir senken Ihre<br><span class="grad">Schadenquote.</span></h2>
+  <p>Unsere Schadenbearbeiter rufen den Geschädigten <b>sofort</b> an und leiten ihn in eine Partnerwerkstatt. Er erhält dafür einen Premium-Service – Sie eine günstige Regulierung.</p>
+  <div class="ccx"><span>📞 Sofort-Anruf</span><span>🔧 Partnerwerkstatt</span><span>🚗 Fahrzeugabholung</span><span>✨ Reinigung</span><span>🔑 Ersatzfahrzeug</span><span>🛡️ Garantie auf die Reparatur</span></div>
+  <div class="ccr">✓ Günstige Regulierung = niedrigere Schadenquote</div>
+ </div>
+</div></section>
+
 
 <div style="background:linear-gradient(90deg,var(--r),var(--t));color:#fff;text-align:center;font-weight:700;font-size:15.5px;padding:14px 18px">✓ Flottenportal, Statistikseite, Schadenmeldung &amp; alle Services – für versicherte Kunden komplett kostenlos</div>
 <section id="portal"><div class="w">
@@ -341,7 +360,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  <div class="grid">
   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Bußgeld-Check<span class="free">KOSTENLOS</span></h3><p>Bescheid hochladen – unser Partneranwalt prüft, ob sich ein Einspruch lohnt.</p></div>
   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Unfall ohne Schuld<span class="free">KOSTENLOS</span></h3><p>Partneranwalt und Gutachter holen Ihr Geld von der gegnerischen Versicherung.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v4l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20"/></svg></div><h3>Monatliche Auswertung<span class="free">KOSTENLOS</span></h3><p>Ihre Statistik wird jeden Monat mit den neuesten Zahlen aktualisiert.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v4l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20"/></svg></div><h3>Tagesaktuelle Auswertung<span class="free">KOSTENLOS</span></h3><p>Ihre Statistik wird täglich mit den neuesten Zahlen aktualisiert.</p></div>
  </div>
 </div></section>
 
@@ -504,6 +523,13 @@ var dz=document.getElementById('dz'),dv=document.getElementById('dzv'),dt=docume
 function dzp(){var r=dz.getBoundingClientRect(),h=dz.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
 function dzf(){var p=dzp(),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;dv.style.transform='scale('+(1+e*.3)+')';dt.style.opacity=Math.max(0,1-p*8);du.style.width=(p*100)+'%'}
 addEventListener('scroll',dzf,{passive:true});dzf();
+// Schadenservice: Zoom auf Agentin, Anruf-Timer, Leistungen automatisch
+var cc=document.getElementById('cc'),ccv=document.getElementById('ccv'),cct=document.getElementById('cct'),ccOn=false,ccT0=0;
+function ccf(){var r=cc.getBoundingClientRect(),h=cc.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/h));ccv.style.transform='scale('+(1+p*.35)+')'}
+addEventListener('scroll',ccf,{passive:true});ccf();
+setInterval(function(){if(!ccOn)return;var s=Math.floor((Date.now()-ccT0)/1000);cct.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)},500);
+new IntersectionObserver(function(es){if(!es[0].isIntersecting||ccOn)return;ccOn=true;ccT0=Date.now();cc.classList.add('in');var xs=cc.querySelectorAll('.ccx span');[].forEach.call(xs,function(x,i){setTimeout(function(){x.classList.add('on')},900+i*450)});setTimeout(function(){cc.querySelector('.ccr').classList.add('on')},900+xs.length*450+300)},{threshold:.35}).observe(cc);
+
 var dzc=document.getElementById('dzc'),dzx=dzc.getContext('2d');setInterval(function(){if(innerWidth>=760||dv.readyState<2)return;var r=dz.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;try{dzx.drawImage(dv,0,0,64,36)}catch(e){}},150);
 // Rundumfahrt Dienstwagen
 var orb=document.getElementById('orb'),ov=document.getElementById('orv'),og=orb.querySelectorAll('.otags b'),tgt=0,cur=0,run=false;
