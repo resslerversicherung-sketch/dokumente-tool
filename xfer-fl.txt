@@ -269,7 +269,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 <section class="inkl"><div class="w"><div class="eb">Alles inklusive</div><h2>Sie zahlen nur Ihre<br><span class="grd2">Versicherungsbeiträge.</span></h2>
  <p class="sub">Alle Services sind für Sie <b>kostenlos mit inbegriffen</b>. Bei externen Flottenmanagement-Anbietern kosten solche Leistungen oft <b>mehrere tausend Euro im Jahr</b>.</p>
  <div class="ikg"><div class="ikc ikx"><span>Externe Flottenmanagement-Anbieter</span><b>mehrere 1.000 €</b><em>pro Jahr</em></div><div class="ikc iky"><span>Bei uns – für versicherte Kunden</span><b>0 €</b><em>alles inklusive</em></div></div>
- <ul class="ikl"><li>Fuhrparkmanagement</li><li>Flottenportal</li><li>Statistikseite &amp; Schadenquote tagesaktuell</li><li>Digitale Schadenbearbeitung</li><li>Schadenmeldung per QR in 12 Sprachen</li><li>Schadenservice mit Partnerwerkstätten</li><li>Persönliche Flottenspezialisten</li></ul>
+ <ul class="ikl"><li>Fuhrparkmanagement</li><li>Flottenportal</li><li>Statistikseite &amp; Schadenquote tagesaktuell</li><li>Digitale Schadenbearbeitung</li><li>Schadenmeldung in 12 Sprachen</li><li>Schadenservice mit Partnerwerkstätten</li><li>Persönliche Flottenspezialisten</li></ul>
 </div></section>
 <section class="dz" id="dz"><div class="dzs"><canvas id="dzc" width="64" height="36"></canvas><video class="vbg" id="dzv" src="<?php echo $fv; ?>px3151461.mp4" autoplay muted loop playsinline preload="auto"></video>
  <div class="vsh"></div>
