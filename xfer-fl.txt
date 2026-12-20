@@ -466,12 +466,12 @@ document.getElementById('fbgo').onclick=function(){var tot=N.reduce(function(a,b
 <script>
 (function(){
 // Story-Karten: automatisch, wischen oder Punkte antippen
-var sv=document.getElementById('sv'),ks=sv.querySelectorAll('.svk'),ds=document.querySelectorAll('#svd i'),cur=-1,tm=null;
-function go(i){cur=(i+ks.length)%ks.length;[].forEach.call(ks,function(k,j){k.classList.toggle('on',j===cur)});[].forEach.call(ds,function(d,j){d.classList.toggle('on',j===cur)})}
-function auto(){clearInterval(tm);tm=setInterval(function(){go(cur+1)},3800)}
-[].forEach.call(ds,function(d,j){d.style.cursor='pointer';d.style.pointerEvents='auto';d.onclick=function(){go(j);auto()}});
-var sx=null;sv.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});sv.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));auto()}});
-sv.addEventListener('click',function(e){if(!e.target.closest('#svd')){go(cur+1);auto()}});go(0);auto();
+var sv=document.getElementById('sv'),ks=sv.querySelectorAll('.svk'),ds=document.querySelectorAll('#svd i'),scur=-1,tm=null;
+function sgo(i){scur=(i+ks.length)%ks.length;[].forEach.call(ks,function(k,j){k.classList.toggle('on',j===scur)});[].forEach.call(ds,function(d,j){d.classList.toggle('on',j===scur)})}
+function auto(){clearInterval(tm);tm=setInterval(function(){sgo(scur+1)},3800)}
+[].forEach.call(ds,function(d,j){d.style.scursor='pointer';d.style.pointerEvents='auto';d.onclick=function(){sgo(j);auto()}});
+var sx=null;sv.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});sv.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){sgo(scur+(dx<0?1:-1));auto()}});
+sv.addEventListener('click',function(e){if(!e.target.closest('#svd')){sgo(scur+1);auto()}});sgo(0);auto();
 // Lieferwagen: erst Drohnen-Zoom von oben, dann Stopp und einmal rundherum
 var dz=document.getElementById('dz'),dv=document.getElementById('dzv'),dov=document.getElementById('dzo'),dt=document.getElementById('dzt'),dt2=document.getElementById('dzt2'),du=document.getElementById('dzu'),dsh=document.querySelector('#dz .vsh'),dg=document.querySelectorAll('#dtags b'),tgt=0,cur=0,run=false;
 function dzp(){var r=dz.getBoundingClientRect(),h=dz.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
