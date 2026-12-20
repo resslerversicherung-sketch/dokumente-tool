@@ -490,14 +490,14 @@ function hudf(){var p=dzp();hud.classList.toggle('on',p>.06&&p<.42);[].forEach.c
 addEventListener('scroll',hudf,{passive:true});hudf();
 // Zoom in Statistikseite & Flottenportal
 var zp=document.getElementById('zp'),fa=document.getElementById('zpa'),fb=document.getElementById('zpb'),din=document.getElementById('devin'),zpc=document.getElementById('zpc'),zpl=document.getElementById('zpl'),zpt=document.getElementById('zpt'),zl=false;
-var ST=[[0,0,1,'Schadenquote & Risikolevel'],[.18,700,1.35,'Risikolevel mit Handlungsempfehlungen'],[.34,2600,1.25,'Schadenarten & Kosten'],[.48,4200,1.3,'Schadenentwicklung je Monat'],[.56,0,1,'Ihr Flottenportal'],[.7,250,1.35,'Offene Schäden & Status live'],[.84,700,1.3,'Schäden mit Nachrichtenverlauf'],[1,1000,1.2,'Digitale Post & Fuhrpark']];
+var ST=[[0,0,1,'Ihre Statistikseite'],[.16,860,1.15,'Schadenquote & Risikolevel'],[.32,3020,1.15,'Live-Schadenstatistiken'],[.48,9220,1.15,'Schadenentwicklung je Monat'],[.56,0,1,'Ihr Flottenportal'],[.7,620,1.2,'Ihre Kennzahlen live'],[.84,950,1.2,'Offene Schäden & Status'],[1,1150,1.1,'Digitale Post & Verträge']];
 function lerp(a,b,t){return a+(b-a)*t}
 function zpf(){var r=zp.getBoundingClientRect();if(!zl&&r.top<innerHeight*2){zl=true;fa.src=fa.dataset.src;fb.src=fb.dataset.src}
  var h=zp.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/h)),k=0;while(k<ST.length-2&&p>ST[k+1][0])k++;var A=ST[k],B=ST[k+1],t=Math.min(1,Math.max(0,(p-A[0])/(B[0]-A[0]))),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
  var second=p>=.53,fr=second?fb:fa,W=din.clientWidth,base=W/390;
  var y=(second&&k<4)?0:lerp(A[1],B[1],e),z=(k===3&&second)?1:lerp(A[2],B[2],e);if(k===3){y=second?0:A[1];z=second?1:A[2]}
  fa.style.opacity=second?0:1;fb.style.opacity=second?1:0;
- fr.style.transform='scale('+(base*z)+') translate('+(-(390-390/z)/2)+'px,'+(-y)+'px)';
+ fr.style.transform='scale('+(base*z)+') translate('+(-(390-390/z)/2)+'px,0)';try{fr.contentWindow.scrollTo(0,y)}catch(x){}
  var lab=(e>.5?B:A)[3];if(zpc.textContent!==lab)zpc.textContent=lab;
  zpl.textContent=second?'Ihr Flottenportal':'Ihre Statistikseite';zpt.innerHTML=second?'Jeder Schaden.<br><span class="grad">Digital bearbeitet.</span>':'Alles im Blick.<br><span class="grad">Monatsaktuell.</span>'}
 addEventListener('scroll',zpf,{passive:true});addEventListener('resize',zpf);zpf();
