@@ -181,13 +181,13 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}.hud.on{opacity:1}
 .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#6ef0d6,transparent);box-shadow:0 0 18px #6ef0d6;animation:scan 2.4s linear infinite}@keyframes scan{0%{top:12%}100%{top:88%}}
 .cr{position:absolute;width:38px;height:38px;border:3px solid #6ef0d6}.cr.tl{left:18%;top:22%;border-right:0;border-bottom:0}.cr.tr{right:18%;top:22%;border-left:0;border-bottom:0}.cr.bl{left:18%;bottom:30%;border-right:0;border-top:0}.cr.br{right:18%;bottom:30%;border-left:0;border-top:0}
-.hp{position:absolute;left:14px;right:14px;top:76px;max-width:360px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-radius:20px;padding:14px 16px;box-shadow:0 30px 60px -30px rgba(6,30,80,.7)}
+.hdp{position:absolute;left:14px;right:14px;top:76px;max-width:360px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-radius:20px;padding:14px 16px;box-shadow:0 30px 60px -30px rgba(6,30,80,.7)}
 .hh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.hh b{font-size:15px}.hh em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mu);background:#eef3f9;border-radius:99px;padding:2px 8px}
 .dot{width:9px;height:9px;border-radius:50%;background:#10b39b;animation:blink 1s infinite}
 .hr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eef2f7;font-size:14px;opacity:0;transform:translateX(-10px);transition:all .35s}.hr.on{opacity:1;transform:none}.hr span{color:var(--mu)}.hr b{font-weight:800}.hr b.ok{color:#0b8a77}
 .hr{max-height:0;padding:0!important;overflow:hidden;border-top-color:transparent}.hr.on{max-height:60px;padding:7px 0!important;border-top-color:#eef2f7}.hr b{white-space:nowrap}.hr span{white-space:nowrap}
-@media(max-width:759px){#dzv{transition:object-position .3s linear}.hp{top:auto;bottom:92px;left:12px;right:12px;max-width:none;padding:10px 14px;border-radius:16px}.hh b{font-size:14px}.hr{font-size:13px}.cr{width:26px;height:26px;border-width:2px}.cr.tl,.cr.bl{left:12%}.cr.tr,.cr.br{right:12%}.cr.tl,.cr.tr{top:14%}.cr.bl,.cr.br{bottom:48%}}
-@media(min-width:760px){.hp{left:40px;top:100px}}
+@media(max-width:759px){#dzv{transition:object-position .3s linear}.hdp{top:auto;bottom:92px;left:12px;right:12px;max-width:none;padding:10px 14px;border-radius:16px}.hh b{font-size:14px}.hr{font-size:13px}.cr{width:26px;height:26px;border-width:2px}.cr.tl,.cr.bl{left:12%}.cr.tr,.cr.br{right:12%}.cr.tl,.cr.tr{top:14%}.cr.bl,.cr.br{bottom:48%}}
+@media(min-width:760px){.hdp{left:40px;top:100px}}
 .zp{position:relative;height:400vh;padding:0!important;background:linear-gradient(180deg,#f4f8fd,#eaf2ff)}.zps{position:sticky;top:58px;height:calc(100svh - 58px);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 14px 90px;gap:14px}
 .zph{width:100%;max-width:1100px}.zph h2{font-size:clamp(28px,7.5vw,60px);line-height:1;letter-spacing:-.04em;margin:10px 0 0;font-weight:900}
 .dev{position:relative;flex:1;width:min(100%,420px);border-radius:34px;background:#fff;padding:10px;box-shadow:0 0 0 2px #dbe5f1,0 40px 80px -30px rgba(10,60,140,.45);overflow:hidden}
@@ -239,7 +239,7 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  <div class="vsh"></div>
  <div class="dzt" id="dzt"><span class="pill">Ihr Lieferwagen</span><h2>Wir zoomen rein.<br><span class="grad">Und analysieren sofort.</span></h2></div>
 <div class="hud" id="hud"><div class="scan"></div><i class="cr tl"></i><i class="cr tr"></i><i class="cr bl"></i><i class="cr br"></i>
-  <div class="hp"><div class="hh"><span class="dot"></span><b id="hst">Analyse läuft …</b><em>Beispiel</em></div>
+  <div class="hdp"><div class="hh"><span class="dot"></span><b id="hst">Analyse läuft …</b><em>Beispiel</em></div>
    <div class="hr" data-a=".14"><span>Fahrzeug</span><b>Transporter M-FL 2027</b></div>
    <div class="hr" data-a=".26"><span>Schäden 12 Monate</span><b data-n="1">0</b></div>
    <div class="hr" data-a=".38"><span>Schadenquote Flotte</span><b data-n="38" data-s=" %">0</b></div>
