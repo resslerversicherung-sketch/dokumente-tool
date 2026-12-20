@@ -499,6 +499,7 @@ function gutachter(fid){var off=D.faelle.filter(function(f){return OPEN(f)&&f.ty
    '<div class="err" id="gerr"></div><button class="btn wide" id="ggo" style="margin-top:12px">Gutachter beauftragen</button><button class="btn ghost wide" id="gcl" style="margin-top:8px">Abbrechen</button>');
   $('#gcl',m).onclick=function(){m.remove()};var sel=$('select#gf',m);if(sel)sel.onchange=function(){var o=sel.options[sel.selectedIndex];if(o.dataset.kz)$('#gkz',m).value=o.dataset.kz};
   $('#ggo',m).onclick=async function(){var b=this;b.disabled=true;b.textContent='Wird gesendet …';try{var j=await api('/gutachter',{method:'POST',body:{fall_id:$('#gf',m).value,kennzeichen:$('#gkz',m).value,ort:$('#gort',m).value,kontakt:$('#gkon',m).value,telefon:$('#gtel',m).value,text:$('#gtx',m).value}});m.remove();toast(j.info);if(cur)openCase(cur.id)}catch(e){$('#gerr',m).textContent=e.message;b.disabled=false;b.textContent='Gutachter beauftragen'}}}
+window.gutachter=gutachter;
 function modal(html){var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box">'+html+'</div>';document.body.appendChild(m);m.onclick=function(e){if(e.target===m)m.remove()};return m}
 function rechnung(){var off=D.faelle.filter(function(f){return f.typ!=='Rechnung'});
   var m=modal('<h2>🧾 Rechnung übermitteln</h2><p class="sub" style="margin-bottom:8px">Schnell und ohne komplette Schadenmeldung – wir ordnen die Rechnung zu.</p>'+
