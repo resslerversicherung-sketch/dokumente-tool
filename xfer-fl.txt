@@ -172,12 +172,12 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .ticker{margin-top:26px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}.ticker div{display:flex;gap:10px;width:max-content;animation:tick 26s linear infinite}.ticker span{white-space:nowrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700}
 @keyframes tick{to{transform:translateX(-50%)}}
 
-.dz{position:relative;height:400vh;padding:0!important;background:#0b2a55}.dzs{position:sticky;top:0;height:100svh;overflow:hidden}
-#dzv{transform-origin:50% 50%;will-change:transform;transition:transform .08s linear}#dzo{opacity:0;background:linear-gradient(180deg,#dbe8f7,#f4f8fd)}@media(max-width:759px){#dzo{object-fit:contain}}.dzbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.35);z-index:3}.dzbar u{display:block;height:100%;width:0;background:linear-gradient(90deg,#0a6cff,#10b39b)}
+.dz{position:relative;height:300vh;padding:0!important;background:#0b2a55}.dzs{position:sticky;top:0;height:100svh;overflow:hidden}
+#dzv{transform-origin:50% 50%;will-change:transform;transition:transform .08s linear}.dzbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.35);z-index:3}.dzbar u{display:block;height:100%;width:0;background:linear-gradient(90deg,#0a6cff,#10b39b)}
 .dzt{position:absolute;left:18px;right:18px;bottom:110px;color:#fff}.dzt h2{font-size:clamp(34px,9vw,72px);line-height:1;letter-spacing:-.04em;margin:12px 0 0;font-weight:900;color:#fff}
-.dtags b{position:absolute;left:var(--x);top:var(--y);background:rgba(255,255,255,.95);color:#0b6b5c;border-radius:999px;padding:9px 14px;font-size:14.5px;font-weight:800;box-shadow:0 14px 30px -12px rgba(6,30,80,.6);opacity:0;transform:translateY(16px) scale(.85);transition:all .45s cubic-bezier(.2,1.4,.4,1)}
-.dtags b.on{opacity:1;transform:none}
-@media(min-width:760px){.dzt{bottom:60px;left:40px}.dtags b{font-size:17px}}
+
+
+@media(min-width:760px){.dzt{bottom:60px;left:40px}}
 .hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}.hud.on{opacity:1}
 .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#6ef0d6,transparent);box-shadow:0 0 18px #6ef0d6;animation:scan 2.4s linear infinite}@keyframes scan{0%{top:12%}100%{top:88%}}
 .cr{position:absolute;width:38px;height:38px;border:3px solid #6ef0d6}.cr.tl{left:18%;top:22%;border-right:0;border-bottom:0}.cr.tr{right:18%;top:22%;border-left:0;border-bottom:0}.cr.bl{left:18%;bottom:30%;border-right:0;border-top:0}.cr.br{right:18%;bottom:30%;border-left:0;border-top:0}
@@ -185,13 +185,31 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 .hh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.hh b{font-size:15px}.hh em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mu);background:#eef3f9;border-radius:99px;padding:2px 8px}
 .dot{width:9px;height:9px;border-radius:50%;background:#10b39b;animation:blink 1s infinite}
 .hr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eef2f7;font-size:14px;opacity:0;transform:translateX(-10px);transition:all .35s}.hr.on{opacity:1;transform:none}.hr span{color:var(--mu)}.hr b{font-weight:800}.hr b.ok{color:#0b8a77}
+.hr{max-height:0;padding:0!important;overflow:hidden;border-top-color:transparent}.hr.on{max-height:60px;padding:7px 0!important;border-top-color:#eef2f7}.hr b{white-space:nowrap}.hr span{white-space:nowrap}
+@media(max-width:759px){#dzv{object-position:28% 50%}.hp{top:auto;bottom:92px;left:12px;right:12px;max-width:none;padding:10px 14px;border-radius:16px}.hh b{font-size:14px}.hr{font-size:13px}.cr{width:26px;height:26px;border-width:2px}.cr.tl,.cr.bl{left:12%}.cr.tr,.cr.br{right:12%}.cr.tl,.cr.tr{top:14%}.cr.bl,.cr.br{bottom:48%}}
 @media(min-width:760px){.hp{left:40px;top:100px}}
 .zp{position:relative;height:400vh;padding:0!important;background:linear-gradient(180deg,#f4f8fd,#eaf2ff)}.zps{position:sticky;top:58px;height:calc(100svh - 58px);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 14px 90px;gap:14px}
 .zph{width:100%;max-width:1100px}.zph h2{font-size:clamp(28px,7.5vw,60px);line-height:1;letter-spacing:-.04em;margin:10px 0 0;font-weight:900}
 .dev{position:relative;flex:1;width:min(100%,420px);border-radius:34px;background:#fff;padding:10px;box-shadow:0 0 0 2px #dbe5f1,0 40px 80px -30px rgba(10,60,140,.45);overflow:hidden}
 .devin{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#f4f8fd}
-.devin iframe{position:absolute;left:0;top:0;width:390px;height:1400px;border:0;transform-origin:0 0;pointer-events:none;transition:opacity .5s}
-#zpb{opacity:0}
+.scr{position:absolute;left:0;right:0;top:0;padding:14px;transform-origin:50% 0;will-change:transform}
+.sh{padding:6px 4px 10px}.sh b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em}.sh span{font-size:12.5px;color:var(--mu)}
+.mc{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 0 #e6edf6,0 10px 24px -18px rgba(10,60,140,.4);transition:box-shadow .4s,transform .4s;opacity:.55}.mc.hi{opacity:1;box-shadow:0 0 0 2px #0a6cff,0 20px 40px -20px rgba(10,60,140,.5)}
+.ml{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.gauge{position:relative;width:180px;margin:0 auto}.gauge svg{width:100%;display:block}.ga{stroke-dasharray:0 100;transition:stroke-dasharray 1.2s cubic-bezier(.2,.9,.2,1)}.play .ga{stroke-dasharray:38 100}.gauge b{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:30px;font-weight:900;letter-spacing:-.03em}
+.chip{display:table;margin:8px auto 0;background:#e3f8f3;color:#0b6b5c;font-weight:800;font-size:12.5px;border-radius:99px;padding:5px 12px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:90px}.bars u{flex:1;height:4px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#0a6cff,#7fb6ff);transition:height .9s cubic-bezier(.2,.9,.2,1)}.hi .bars u,.play #m1 .bars u{height:var(--h)}.mx{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:4px}
+.hb2 p{display:grid;grid-template-columns:92px 1fr 38px;align-items:center;gap:8px;margin:6px 0;font-size:13px}.hb2 b{height:8px;border-radius:9px;background:#eef3f9;position:relative;overflow:hidden}.hb2 b:after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,#10b39b,#0a6cff);border-radius:9px}.hb2 em{font-style:normal;font-weight:800;text-align:right}
+.tl p,.cs p{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}.tl i,.cs i{font-style:normal;font-weight:800;font-size:12px;border:2px solid #0f2747;border-radius:6px;padding:2px 6px;white-space:nowrap}.tl b{margin-left:auto;font-size:13px;color:var(--mu)}
+.cs b{margin-left:auto;font-size:11.5px;border-radius:99px;padding:3px 9px;white-space:nowrap}.cs .s1{background:#e8f1ff;color:#0a6cff}.cs .s2{background:#fff4dc;color:#a06a00}
+.kp4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.kp4 p{margin:0;background:#fff;border-radius:16px;padding:10px 12px;font-size:12px;color:var(--mu)}.kp4 b{display:block;font-size:24px;font-weight:900;color:var(--ink)}
+.ch p{margin:8px 0;padding:9px 12px;border-radius:14px;font-size:13px;max-width:85%}.ch .l{background:#eef3f9}.ch .l b{display:block;font-size:11px;color:#0a6cff}.ch .r{background:#0a6cff;color:#fff;margin-left:auto}
+.orb{position:relative;height:300vh;padding:0!important;background:#dbe8f7}.orbs{position:sticky;top:0;height:100svh;overflow:hidden}
+#orv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:linear-gradient(180deg,#dbe8f7,#f4f8fd)}
+.orh{position:absolute;left:18px;right:18px;top:76px}.orh h2{font-size:clamp(30px,8vw,64px);line-height:1;letter-spacing:-.04em;margin:10px 0 0;font-weight:900}
+.otags{position:absolute;left:18px;right:18px;bottom:96px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.otags b{background:rgba(255,255,255,.95);color:#0b6b5c;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800;box-shadow:0 14px 30px -12px rgba(6,30,80,.5);display:none;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}.otags b.on{display:inline-block}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:none}}
+@media(max-width:759px){#orv{object-fit:contain}}@media(min-width:760px){.orh{left:40px;top:100px}.otags{left:40px;bottom:50px}.otags b{font-size:17px}}
+
 .zpc{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#0a6cff;color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(6,30,80,.6);transition:opacity .3s}
 @media(min-width:760px){.dev{width:min(100%,460px)}.zpc{bottom:40px;font-size:16px}}
 .sv{position:relative;height:100svh;padding:0!important;background:#0b2a55}.svs{position:relative;height:100svh;overflow:hidden}
@@ -218,29 +236,35 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
 </section>
 
 <section class="dz" id="dz"><div class="dzs"><video class="vbg" id="dzv" src="<?php echo $fv; ?>px3151461.mp4" autoplay muted loop playsinline preload="auto"></video>
- <video class="vbg" id="dzo" src="<?php echo $fv; ?>car-orbit.mp4" muted playsinline preload="auto"></video><div class="vsh"></div>
+ <div class="vsh"></div>
  <div class="dzt" id="dzt"><span class="pill">Ihr Lieferwagen</span><h2>Wir zoomen rein.<br><span class="grad">Und analysieren sofort.</span></h2></div>
 <div class="hud" id="hud"><div class="scan"></div><i class="cr tl"></i><i class="cr tr"></i><i class="cr bl"></i><i class="cr br"></i>
   <div class="hp"><div class="hh"><span class="dot"></span><b id="hst">Analyse läuft …</b><em>Beispiel</em></div>
-   <div class="hr" data-a=".1"><span>Fahrzeug erkannt</span><b>Transporter · M-FL 2027</b></div>
-   <div class="hr" data-a=".16"><span>Schäden 12 Monate</span><b data-n="1">0</b></div>
-   <div class="hr" data-a=".22"><span>Schadenquote Flotte</span><b data-n="38" data-s=" %">0</b></div>
-   <div class="hr" data-a=".28"><span>Ø Schadenhöhe</span><b data-n="4162" data-s=" €">0</b></div>
-   <div class="hr" data-a=".34"><span>Risikolevel</span><b class="ok">Level 1 – stabil</b></div>
+   <div class="hr" data-a=".14"><span>Fahrzeug</span><b>Transporter M-FL 2027</b></div>
+   <div class="hr" data-a=".26"><span>Schäden 12 Monate</span><b data-n="1">0</b></div>
+   <div class="hr" data-a=".38"><span>Schadenquote Flotte</span><b data-n="38" data-s=" %">0</b></div>
+   <div class="hr" data-a=".5"><span>Ø Schadenhöhe</span><b data-n="4162" data-s=" €">0</b></div>
+   <div class="hr" data-a=".62"><span>Risikolevel</span><b style="color:#0b8a77">1 · stabil</b></div>
   </div></div>
- <div class="dzt" id="dzt2" style="opacity:0"><span class="pill">Auch Ihre Dienstwagen – einmal rundherum</span></div>
- <div class="dtags" id="dtags"><b data-a=".5" data-b=".66" style="--x:6%;--y:16%">✓ Kfz-Haftpflicht</b><b data-a=".55" data-b=".66" style="--x:6%;--y:24%">✓ Glas &amp; Scheinwerfer – Teilkasko</b><b data-a=".66" data-b="1.1" style="--x:6%;--y:16%">✓ Vollkasko</b><b data-a=".74" data-b="1.1" style="--x:6%;--y:24%">✓ Schutzbrief – Pannenhilfe</b><b data-a=".86" data-b="1.1" style="--x:6%;--y:32%">✓ Schadenmeldung per QR</b><b data-a=".93" data-b="1.1" style="--x:6%;--y:40%">✓ Im Flottenportal – kostenlos</b></div>
  <div class="dzbar"><u id="dzu"></u></div>
 </div></section>
 
 
 <section class="zp" id="zp"><div class="zps">
  <div class="zph"><span class="pill" id="zpl">Ihre Statistikseite</span><h2 id="zpt">Alles im Blick.<br><span class="grad">Monatsaktuell.</span></h2></div>
- <div class="dev" id="dev"><div class="devin" id="devin">
-  <iframe id="zpa" data-src="<?php echo esc_url(home_url('/client/test-firma/')); ?>" title="Statistikseite Demo" tabindex="-1"></iframe>
-  <iframe id="zpb" data-src="<?php echo esc_url(home_url('/schaden/portal/test-firma')); ?>" title="Flottenportal Demo" tabindex="-1"></iframe>
- </div></div>
- <div class="zpc" id="zpc"></div>
+ <div class="dev"><div class="devin"><div class="scr" id="scr">
+  <div class="sh"><b>Statistik</b><span>Muster Logistik GmbH · Dez. 2026</span></div>
+  <div class="mc" id="m0"><span class="ml">Schadenquote</span><div class="gauge"><svg viewBox="0 0 120 66"><path d="M10 60a50 50 0 0 1 100 0" fill="none" stroke="#e6edf6" stroke-width="12" stroke-linecap="round"/><path class="ga" d="M10 60a50 50 0 0 1 100 0" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" pathLength="100"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#10b39b"/><stop offset="1" stop-color="#0a6cff"/></linearGradient></defs></svg><b data-n="38" data-s=" %">0</b></div><span class="chip">Risikolevel 1 · stabil</span></div>
+  <div class="mc" id="m1"><span class="ml">Schäden je Monat</span><div class="bars"><u style="--h:64%"></u><u style="--h:36%"></u><u style="--h:8%"></u><u style="--h:92%"></u><u style="--h:36%"></u><u style="--h:64%"></u><u style="--h:8%"></u><u style="--h:36%"></u><u style="--h:64%"></u><u style="--h:8%"></u><u style="--h:36%"></u><u style="--h:8%"></u></div><div class="mx"><span>Jan</span><span>Dez</span></div></div>
+  <div class="mc" id="m2"><span class="ml">Schadenarten</span><div class="hb2"><p>Fremdschaden<b style="--w:47%"></b><em>47 %</em></p><p>Eigenschaden<b style="--w:31%"></b><em>31 %</em></p><p>Glas<b style="--w:14%"></b><em>14 %</em></p><p>Wild<b style="--w:8%"></b><em>8 %</em></p></div></div>
+  <div class="mc" id="m3"><span class="ml">Fahrzeuge mit den meisten Schäden</span><div class="tl"><p><i>M-FL 2027</i><b>2 Schäden</b></p><p><i>ED-FL 4410</i><b>1 Schaden</b></p><p><i>M-FL 3120</i><b>1 Schaden</b></p></div></div>
+  <div class="sh" id="m4"><b>Flottenportal</b><span>Guten Morgen 👋</span></div>
+  <div class="kp4"><p><b>2</b>offene Schäden</p><p><b>1</b>Unterlagen fehlen</p><p><b>1</b>in Regulierung</p><p><b>50</b>Fahrzeuge</p></div>
+  <div class="mc" id="m5"><span class="ml">Aktuelle Schäden</span><div class="cs"><p><i>M-FL 2027</i>Auffahrunfall<b class="s1">Werkstatt</b></p><p><i>ED-FL 4410</i>Rangierschaden<b class="s2">Unterlagen fehlen</b></p></div></div>
+  <div class="mc" id="m6"><span class="ml">Nachrichten · S-2026-0015</span><div class="ch"><p class="l"><b>Dorina · Schadenteam</b>ERGO hat die Kasko-Deckung bestätigt. Werkstatttermin Mo. 8:00 Uhr.</p><p class="r">Super, danke! Fahrzeug ist dort.</p><p class="l"><b>Dorina · Schadenteam</b>Fertig am 22.12. – Sie zahlen nur die Selbstbeteiligung.</p></div></div>
+  <div class="mc" id="m7"><span class="ml">Digitale Post</span><div class="cs"><p><i>PDF</i>Beitragsrechnung 01.12.2026</p><p><i>PDF</i>Dauer-eVB · Rahmenvertrag</p><p><i>PDF</i>Fahrzeugschein M-FL 2027</p></div></div>
+ </div></div></div>
+ <div class="zpc" id="zpc">Schadenquote &amp; Risikolevel</div>
 </div></section>
 <section class="sv" id="sv"><div class="svs"><video class="vbg" src="<?php echo $fv; ?>px5171156.mp4" autoplay muted loop playsinline preload="metadata"></video><div class="vsh dark"></div>
  <div class="svc">
@@ -252,6 +276,10 @@ footer{background:#0b1f33;color:#c9d3df;padding:34px 0 90px;font-size:14px}foote
  <div class="svd" id="svd"><i></i><i></i><i></i><i></i></div>
 </div></section>
 
+<section class="orb" id="orb"><div class="orbs"><video id="orv" src="<?php echo $fv; ?>car-orbit.mp4" muted playsinline preload="auto"></video>
+ <div class="orh"><span class="pill">Einmal rundherum</span><h2>Jedes Fahrzeug.<br><span class="grad">Rundum versichert.</span></h2></div>
+ <div class="otags"><b data-a=".04" data-b=".34">✓ Kfz-Haftpflicht</b><b data-a=".12" data-b=".34">✓ Glas &amp; Scheinwerfer – Teilkasko</b><b data-a=".36" data-b="1.1">✓ Vollkasko</b><b data-a=".46" data-b="1.1">✓ Schutzbrief – Pannenhilfe</b><b data-a=".7" data-b="1.1">✓ Schadenmeldung per QR</b><b data-a=".82" data-b="1.1">✓ Im Flottenportal – kostenlos</b></div>
+</div></section>
 <section class="fb" id="baukasten"><div class="w">
  <div class="eb">Interaktiv</div><h2>Stellen Sie Ihre Flotte zusammen.</h2><p class="sub">Tippen Sie auf + und sehen Sie, was Sie bei uns bekommen – alle Services für versicherte Kunden komplett kostenlos.</p>
  <div class="fbgrid">
@@ -472,34 +500,32 @@ function auto(){clearInterval(tm);tm=setInterval(function(){sgo(scur+1)},3800)}
 [].forEach.call(ds,function(d,j){d.style.scursor='pointer';d.style.pointerEvents='auto';d.onclick=function(){sgo(j);auto()}});
 var sx=null;sv.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});sv.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){sgo(scur+(dx<0?1:-1));auto()}});
 sv.addEventListener('click',function(e){if(!e.target.closest('#svd')){sgo(scur+1);auto()}});sgo(0);auto();
-// Lieferwagen: erst Drohnen-Zoom von oben, dann Stopp und einmal rundherum
-var dz=document.getElementById('dz'),dv=document.getElementById('dzv'),dov=document.getElementById('dzo'),dt=document.getElementById('dzt'),dt2=document.getElementById('dzt2'),du=document.getElementById('dzu'),dsh=document.querySelector('#dz .vsh'),dg=document.querySelectorAll('#dtags b'),tgt=0,cur=0,run=false;
+// Drohnen-Zoom mit Sofort-Analyse
+var dz=document.getElementById('dz'),dv=document.getElementById('dzv'),dt=document.getElementById('dzt'),du=document.getElementById('dzu');
 function dzp(){var r=dz.getBoundingClientRect(),h=dz.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
-function dzf(){var p=dzp(),f=Math.min(1,Math.max(0,(p-.4)/.08)),q=Math.min(1,p/.45),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
- dv.style.transform='scale('+(1+e*.3)+')';dsh.style.opacity=1-f*.75;dt.style.opacity=Math.max(0,1-p*3.5);
- dov.style.opacity=f;dt2.style.opacity=f;du.style.width=(p*100)+'%';
- [].forEach.call(dg,function(b){b.classList.toggle('on',p>=+b.dataset.a&&p<+b.dataset.b)});
- tgt=Math.min(1,Math.max(0,(p-.46)/.5));if(!run){run=true;requestAnimationFrame(tick)}}
-function tick(){cur+=(tgt-cur)*.18;var d=dov.duration||10;if(dov.readyState>=1){var t=Math.min(d-.05,cur*d);if(Math.abs(dov.currentTime-t)>.02)dov.currentTime=t}if(Math.abs(tgt-cur)>.001)requestAnimationFrame(tick);else run=false}
-function prime(){dov.play().then(function(){dov.pause();dzf()}).catch(function(){});removeEventListener('touchstart',prime);removeEventListener('scroll',prime)}
-addEventListener('touchstart',prime,{passive:true});addEventListener('scroll',prime,{passive:true});
-addEventListener('scroll',dzf,{passive:true});dov.addEventListener('loadedmetadata',dzf);dzf();
+function dzf(){var p=dzp(),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;dv.style.transform='scale('+(1+e*.3)+')';dt.style.opacity=Math.max(0,1-p*8);du.style.width=(p*100)+'%'}
+addEventListener('scroll',dzf,{passive:true});dzf();
+// Rundumfahrt Dienstwagen
+var orb=document.getElementById('orb'),ov=document.getElementById('orv'),og=orb.querySelectorAll('.otags b'),tgt=0,cur=0,run=false;
+function orf(){var r=orb.getBoundingClientRect(),h=orb.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/h));tgt=p;[].forEach.call(og,function(b){b.classList.toggle('on',p>=+b.dataset.a&&p<+b.dataset.b)});if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cur+=(tgt-cur)*.18;var d=ov.duration||10;if(ov.readyState>=1){var t=Math.min(d-.05,cur*d);if(Math.abs(ov.currentTime-t)>.02)ov.currentTime=t}if(Math.abs(tgt-cur)>.001)requestAnimationFrame(tick);else run=false}
+function prime(){ov.play().then(function(){ov.pause();orf()}).catch(function(){});removeEventListener('touchstart',prime);removeEventListener('scroll',prime)}
+addEventListener('touchstart',prime,{passive:true});addEventListener('scroll',prime,{passive:true});addEventListener('scroll',orf,{passive:true});ov.addEventListener('loadedmetadata',orf);orf();
 // HUD-Analyse in der Drohnen-Phase
 var hud=document.getElementById('hud'),hrs=hud.querySelectorAll('.hr'),hst=document.getElementById('hst'),hdone=false;
-function hudf(){var p=dzp();hud.classList.toggle('on',p>.06&&p<.42);[].forEach.call(hrs,function(r){var o=p>=+r.dataset.a;if(o&&!r.classList.contains('on')){r.classList.add('on');var b=r.querySelector('[data-n]');if(b){var n=+b.dataset.n,sf=b.dataset.s||'',t0=performance.now();(function a(t){var k=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*k).toLocaleString('de-DE')+sf;if(k<1)requestAnimationFrame(a)})(t0)}}else if(!o)r.classList.remove('on')});hst.textContent=p>.36?'Analyse fertig ✓':'Analyse läuft …'}
+function hudf(){var p=dzp();hud.classList.toggle('on',p>.06);[].forEach.call(hrs,function(r){var o=p>=+r.dataset.a;if(o&&!r.classList.contains('on')){r.classList.add('on');var b=r.querySelector('[data-n]');if(b){var n=+b.dataset.n,sf=b.dataset.s||'',t0=performance.now();(function a(t){var k=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*k).toLocaleString('de-DE')+sf;if(k<1)requestAnimationFrame(a)})(t0)}}else if(!o)r.classList.remove('on')});hst.textContent=p>.7?'Analyse fertig ✓':'Analyse läuft …'}
 addEventListener('scroll',hudf,{passive:true});hudf();
-// Zoom in Statistikseite & Flottenportal
-var zp=document.getElementById('zp'),fa=document.getElementById('zpa'),fb=document.getElementById('zpb'),din=document.getElementById('devin'),zpc=document.getElementById('zpc'),zpl=document.getElementById('zpl'),zpt=document.getElementById('zpt'),zl=false;
-var ST=[[0,0,1,'Ihre Statistikseite'],[.16,860,1.15,'Schadenquote & Risikolevel'],[.32,3020,1.15,'Live-Schadenstatistiken'],[.48,9220,1.15,'Schadenentwicklung je Monat'],[.56,0,1,'Ihr Flottenportal'],[.7,620,1.2,'Ihre Kennzahlen live'],[.84,950,1.2,'Offene Schäden & Status'],[1,1150,1.1,'Digitale Post & Verträge']];
-function lerp(a,b,t){return a+(b-a)*t}
-function zpf(){var r=zp.getBoundingClientRect();if(!zl&&r.top<innerHeight*2){zl=true;fa.src=fa.dataset.src;fb.src=fb.dataset.src}
- var h=zp.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/h)),k=0;while(k<ST.length-2&&p>ST[k+1][0])k++;var A=ST[k],B=ST[k+1],t=Math.min(1,Math.max(0,(p-A[0])/(B[0]-A[0]))),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
- var second=p>=.53,fr=second?fb:fa,W=din.clientWidth,base=W/390;
- var y=(second&&k<4)?0:lerp(A[1],B[1],e),z=(k===3&&second)?1:lerp(A[2],B[2],e);if(k===3){y=second?0:A[1];z=second?1:A[2]}
- fa.style.opacity=second?0:1;fb.style.opacity=second?1:0;
- fr.style.transform='scale('+(base*z)+') translate('+(-(390-390/z)/2)+'px,0)';try{fr.contentWindow.scrollTo(0,y);var dd=fr.contentDocument;[dd.scrollingElement,dd.querySelector('main'),dd.querySelector('.app,#app')].forEach(function(m){if(m&&m.scrollHeight>m.clientHeight+5)m.scrollTop=y})}catch(x){}
- var lab=(e>.5?B:A)[3];if(zpc.textContent!==lab)zpc.textContent=lab;
- zpl.textContent=second?'Ihr Flottenportal':'Ihre Statistikseite';zpt.innerHTML=second?'Jeder Schaden.<br><span class="grad">Digital bearbeitet.</span>':'Alles im Blick.<br><span class="grad">Monatsaktuell.</span>'}
+// Statistik & Portal im FAST-LANE-Stil
+var zp=document.getElementById('zp'),scr=document.getElementById('scr'),zpc=document.getElementById('zpc'),zpl=document.getElementById('zpl'),zpt=document.getElementById('zpt');
+var SP=[['m0','Schadenquote & Risikolevel'],['m1','Schäden je Monat'],['m2','Schadenarten & Kosten'],['m3','Auffällige Fahrzeuge'],['m4','Ihr Flottenportal'],['m5','Schäden & Status live'],['m6','Direkter Draht zum Schadenteam'],['m7','Digitale Post & Verträge']],zcur=0,zt=0,zr=false,last=-1;
+function zpp(){var r=zp.getBoundingClientRect(),h=zp.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
+function zpf(){var p=zpp();zt=p*(SP.length-1);var k=Math.round(zt);if(k!==last){last=k;zpc.textContent=SP[k][1];var el=document.getElementById(SP[k][0]);[].forEach.call(scr.querySelectorAll('.mc'),function(m){m.classList.toggle('hi',m===el)});scr.classList.toggle('play',true);
+ var por=k>=4;zpl.textContent=por?'Ihr Flottenportal':'Ihre Statistikseite';zpt.innerHTML=por?'Jeder Schaden.<br><span class="grad">Digital bearbeitet.</span>':'Alles im Blick.<br><span class="grad">Monatsaktuell.</span>';
+ var b=document.querySelector('#m0 [data-n]');if(k===0&&!b.dataset.d){b.dataset.d=1;var t0=performance.now();(function a(t){var q=Math.min(1,(t-t0)/900);b.textContent=Math.round(38*q)+' %';if(q<1)requestAnimationFrame(a)})(t0)}}
+ if(!zr){zr=true;requestAnimationFrame(ztk)}}
+function ztk(){zcur+=(zt-zcur)*.14;var i=Math.floor(zcur),f=zcur-i,A=document.getElementById(SP[i][0]),B=document.getElementById(SP[Math.min(SP.length-1,i+1)][0]),H=scr.parentNode.clientHeight;
+ var ya=A.offsetTop+A.offsetHeight/2,yb=B.offsetTop+B.offsetHeight/2,y=ya+(yb-ya)*f,z=1.12-Math.sin(f*Math.PI)*.1;
+ scr.style.transform='translateY('+(H/2-y*z)+'px) scale('+z+')';if(Math.abs(zt-zcur)>.002)requestAnimationFrame(ztk);else zr=false}
 addEventListener('scroll',zpf,{passive:true});addEventListener('resize',zpf);zpf();
 
 })();
