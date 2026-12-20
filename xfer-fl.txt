@@ -497,7 +497,7 @@ function zpf(){var r=zp.getBoundingClientRect();if(!zl&&r.top<innerHeight*2){zl=
  var second=p>=.53,fr=second?fb:fa,W=din.clientWidth,base=W/390;
  var y=(second&&k<4)?0:lerp(A[1],B[1],e),z=(k===3&&second)?1:lerp(A[2],B[2],e);if(k===3){y=second?0:A[1];z=second?1:A[2]}
  fa.style.opacity=second?0:1;fb.style.opacity=second?1:0;
- fr.style.transform='scale('+(base*z)+') translate('+(-(390-390/z)/2)+'px,0)';try{fr.contentWindow.scrollTo(0,y)}catch(x){}
+ fr.style.transform='scale('+(base*z)+') translate('+(-(390-390/z)/2)+'px,0)';try{fr.contentWindow.scrollTo(0,y);var dd=fr.contentDocument;[dd.scrollingElement,dd.querySelector('main'),dd.querySelector('.app,#app')].forEach(function(m){if(m&&m.scrollHeight>m.clientHeight+5)m.scrollTop=y})}catch(x){}
  var lab=(e>.5?B:A)[3];if(zpc.textContent!==lab)zpc.textContent=lab;
  zpl.textContent=second?'Ihr Flottenportal':'Ihre Statistikseite';zpt.innerHTML=second?'Jeder Schaden.<br><span class="grad">Digital bearbeitet.</span>':'Alles im Blick.<br><span class="grad">Monatsaktuell.</span>'}
 addEventListener('scroll',zpf,{passive:true});addEventListener('resize',zpf);zpf();
