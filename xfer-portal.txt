@@ -351,10 +351,10 @@ function login(msg){document.title='Firmenportal – __FIRMA__';$('#root').inner
 
 async function start(){try{D=await api('')}catch(e){return}shell();route()}
 function shell(){
-  var unread=D.docs.filter(function(d){return !d.gelesen_am&&(d.kategorie==='post'||d.kategorie==='rechnung')}).length;
+  var unread=D.docs.filter(function(d){return !d.gelesen_am&&d.kategorie!=='fahrzeug'}).length;
   var tabs=[['start','Übersicht',I.home],['schaeden','Schäden',I.shield],['post','Post & Verträge',I.mail],['fuhrpark','Fuhrpark',I.car]].concat(D.fs?[['fuehrerschein','Führerscheine',I.idc]]:[]).concat([['kontakte','Kontakte',I.user]]);var fsRot=D.fs?D.fs.filter(function(x){return x.status==='rot'}).length:0;
   $('#root').innerHTML='<header class="top"><div class="in"><div class="ttl"><div class="bl"><div class="mark"><span class="e">ERGO</span><span class="d"></span><span class="p">Flottenportal'+(D.kundenlogo?'':'<i class="fn">'+esc(D.firma)+'</i>')+'</span>'+(D.kundenlogo?'<img class="efvs-kundenlogo" src="'+esc(D.kundenlogo)+'" alt="'+esc(D.firma)+' Logo">':'')+'</div></div></div>'+
-   '<nav class="nav">'+tabs.map(function(t){return '<a href="#'+t[0]+'" data-t="'+t[0]+'">'+t[1]+(t[0]==='fuehrerschein'&&fsRot?' <i class="fsb">'+fsRot+'</i>':'')+'</a>'}).join('')+'</nav>'+
+   '<nav class="nav">'+tabs.map(function(t){return '<a href="#'+t[0]+'" data-t="'+t[0]+'">'+t[1]+(t[0]==='fuehrerschein'&&fsRot?' <i class="fsb">'+fsRot+'</i>':'')+(t[0]==='post'&&unread?' <i class="fsb">'+unread+'</i>':'')+'</a>'}).join('')+'</nav>'+
    '<button class="ib bell" id="bell" title="Neuigkeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>'+(D.neu.length?'<i class="bd3">'+(D.neu.length>9?'9+':D.neu.length)+'</i>':'')+'</button><button class="ib" id="set" title="Einstellungen">'+I.gear+'</button><button class="ib" id="out" title="Abmelden">'+I.out+'</button></div></header><main id="main"></main>'+
    '<nav class="tabbar">'+tabs.map(function(t){return '<a href="#'+t[0]+'" data-t="'+t[0]+'">'+t[2]+'<span>'+t[1].split(' ')[0]+'</span>'+(t[0]==='post'&&unread?'<i class="bd2">'+unread+'</i>':'')+(t[0]==='fuehrerschein'&&fsRot?'<i class="bd2">'+fsRot+'</i>':'')+'</a>'}).join('')+'</nav>';
   $('#out').onclick=async function(){await fetch(API+'/logout',{method:'POST',credentials:'include'});login()};
@@ -380,7 +380,7 @@ function wire(){var mh=$('#mailhint');if(mh)mh.onclick=settings;document.querySe
   document.querySelectorAll('[data-act="rechnung"]').forEach(function(b){b.onclick=rechnung});
   document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){FILTER=b.dataset.f;route()}});
   var q=$('#fq');if(q)q.oninput=function(){var v=q.value.toUpperCase().replace(/[^A-Z0-9]/g,'');var vt=q.value.trim().toLowerCase();document.querySelectorAll('.fr').forEach(function(r){var hit=!vt||r.dataset.s.indexOf(v||'#')>=0||r.textContent.toLowerCase().indexOf(vt)>=0;r.style.display=hit?'':'none'})};
-  document.querySelectorAll('[data-doc]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=D.docs.find(function(x){return x.id===+a.dataset.doc});if(!d)return;viewer(d);if(!d.gelesen_am){d.gelesen_am='jetzt'}})})}
+  document.querySelectorAll('[data-doc]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=D.docs.find(function(x){return x.id===+a.dataset.doc});if(!d)return;viewer(d);if(!d.gelesen_am){d.gelesen_am='jetzt';var nw=a.querySelector('.new');if(nw)nw.remove();postBadge()}})})}
 
 function caseRow(f){return '<button class="case" data-case="'+f.id+'">'+(f.kennzeichen?'<span class="kz">'+esc(f.kennzeichen)+'</span>':'')+'<div class="m"><b>'+esc(f.art||f.typ)+'</b><small>'+esc(f.ref)+' · '+esc(dIso(f.schadendatum)||dt(f.erstellt))+(f.melder?' · '+esc(f.melder):'')+'</small><span class="st2 '+stCls(f.status)+'">'+esc(f.status_text)+'</span></div><span class="st '+stCls(f.status)+'">'+esc(f.status_text)+'</span><span class="chev">›</span></button>'}
 function vStart(){var off=D.faelle.filter(OPEN),reg=off.filter(function(f){return REG.indexOf(f.status)>=0}),todo=off.filter(function(f){return f.status==='unterlagen'||f.status==='rueckfrage'});
@@ -504,6 +504,7 @@ function gutachter(fid){var off=D.faelle.filter(function(f){return OPEN(f)&&f.ty
   $('#gcl',m).onclick=function(){m.remove()};var sel=$('select#gf',m);if(sel)sel.onchange=function(){var o=sel.options[sel.selectedIndex];if(o.dataset.kz)$('#gkz',m).value=o.dataset.kz};
   $('#ggo',m).onclick=async function(){var b=this;b.disabled=true;b.textContent='Wird gesendet …';try{var j=await api('/gutachter',{method:'POST',body:{fall_id:$('#gf',m).value,kennzeichen:$('#gkz',m).value,ort:$('#gort',m).value,kontakt:$('#gkon',m).value,telefon:$('#gtel',m).value,text:$('#gtx',m).value}});m.remove();toast(j.info);if(cur)openCase(cur.id)}catch(e){$('#gerr',m).textContent=e.message;b.disabled=false;b.textContent='Gutachter beauftragen'}}}
 window.gutachter=gutachter;
+function postBadge(){var n=D.docs.filter(function(d){return !d.gelesen_am&&d.kategorie!=='fahrzeug'}).length;document.querySelectorAll('[data-t="post"] .fsb,[data-t="post"] .bd2').forEach(function(b){if(n)b.textContent=n;else b.remove()})}
 function training(){var T=D.training;if(!T)return;var dd=function(s){return s?s.split('-').reverse().join('.'):''};
   var st=function(j,t,s){var on=T.jahr>=j&&(j>1||T.jahr===1);return '<div class="trs'+(T.jahr===j||(j===3&&T.jahr>3)?' on':'')+'"><b>'+t+'</b><small>'+s+'</small></div>'};
   var h='<div style="font-size:38px">🏁</div><h2>Fahrsicherheitstraining</h2><p style="margin:0 0 12px;font-size:16px">Wir bieten ab dem 2. Versicherungsjahr ein <b>kostenloses Fahrsicherheitstraining für 5 Ihrer Mitarbeiter</b> – ab dem 3. Versicherungsjahr bei uns für <b>10 Ihrer Mitarbeiter</b>.</p>'+
