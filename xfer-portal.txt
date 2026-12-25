@@ -143,6 +143,15 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-we
 .fr .sc.r{background:#ffeef0;color:var(--red)}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
 .tabbar{display:none}
+.kic{display:flex;align-items:center;gap:14px;width:100%;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit;background:linear-gradient(135deg,#eef4ff,#f3ecff);border-radius:20px;padding:16px 18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}.kic b{display:block;font-size:16px}.kic small{display:block;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.35}.kic i{font-style:normal;font-size:22px;color:#8a7fd0;margin-left:auto}
+.kis{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.kimodal .box,.kimodal>div{max-width:640px}.kih{display:flex;gap:12px;align-items:center;margin-bottom:10px}.kih b{display:block;font-size:18px}.kih small{color:var(--mute);font-size:12.5px}
+.kil{background:var(--fill);border-radius:16px;padding:12px;height:min(52vh,420px);overflow:auto;display:flex;flex-direction:column;gap:8px}
+.kim{max-width:88%;padding:10px 12px;border-radius:16px;font-size:14.5px;line-height:1.45}.kim.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}.kim.a{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.kid{display:flex;flex-direction:column;gap:4px;margin-top:8px}.kid a{font-size:13px;background:#eef5ff;border-radius:10px;padding:6px 9px}
+.kiq{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;-webkit-overflow-scrolling:touch}.kiq button{flex:none;border:0;background:#f1ecff;color:#4b3f99;border-radius:980px;padding:7px 11px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.kif{display:flex;gap:8px;margin-top:6px}.kif input{flex:1;min-width:0}.kif .btn{flex:none}.kin{font-size:11.5px;color:var(--mute);margin:6px 0 0}
+.kidot{display:inline-flex;gap:4px}.kidot i{width:7px;height:7px;border-radius:50%;background:#b8b8c0;animation:kib 1s infinite}.kidot i:nth-child(2){animation-delay:.15s}.kidot i:nth-child(3){animation-delay:.3s}@keyframes kib{0%,80%,100%{opacity:.3}40%{opacity:1}}
 .ulc{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eef5ff;border-radius:18px;padding:14px 16px;margin:0 0 14px}.ulc b{display:block;font-size:15px}.ulc small{color:var(--mute);font-size:12.5px}.ulc .ula{display:flex;gap:8px;flex-wrap:wrap}
 .ulb{font-size:12px;font-weight:600;background:#eef5ff;color:var(--blue-d);border-radius:980px;padding:3px 8px;white-space:nowrap}
 .ulf{background:var(--fill);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px;max-height:160px;overflow:auto}
@@ -388,7 +397,7 @@ function wire(){var mh=$('#mailhint');if(mh)mh.onclick=settings;document.querySe
 function caseRow(f){return '<button class="case" data-case="'+f.id+'">'+(f.kennzeichen?'<span class="kz">'+esc(f.kennzeichen)+'</span>':'')+'<div class="m"><b>'+esc(f.art||f.typ)+'</b><small>'+esc(f.ref)+' · '+esc(dIso(f.schadendatum)||dt(f.erstellt))+(f.melder?' · '+esc(f.melder):'')+'</small><span class="st2 '+stCls(f.status)+'">'+esc(f.status_text)+'</span></div><span class="st '+stCls(f.status)+'">'+esc(f.status_text)+'</span><span class="chev">›</span></button>'}
 function vStart(){var off=D.faelle.filter(OPEN),reg=off.filter(function(f){return REG.indexOf(f.status)>=0}),todo=off.filter(function(f){return f.status==='unterlagen'||f.status==='rueckfrage'});
   var unread=D.docs.filter(function(d){return !d.gelesen_am}).length,h=new Date().getHours();
-  return '<h1>'+(h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend')+'</h1><p class="sub">Alles zu Ihrer Flotte auf einen Blick – Stand '+esc(D.stand)+'.</p>'+
+  return '<h1>'+(h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend')+'</h1><p class="sub">Alles zu Ihrer Flotte auf einen Blick – Stand '+esc(D.stand)+'.</p>'+(D.ki?kiCard():'')+
   '<div class="qa"><a class="hero" href="'+esc(D.meldelink)+'" target="_blank" rel="noopener"><span class="ic">⚡️</span><div><b>Schaden melden</b><span>Schnellmeldung – auch für Ihre Fahrer</span></div></a>'+
   '<button data-act="rechnung"><span class="ic" style="background:#fff3e0">🧾</span><b>Rechnung übermitteln</b><span>Ohne Schadenmeldung</span></button>'+
   '<a href="'+esc(D.statistik)+'" target="_blank" rel="noopener"><span class="ic" style="background:#eef5ff">📊</span><b>Schadenstatistik</b><span>Quote & Entwicklung</span></a>'+
@@ -508,6 +517,22 @@ function gutachter(fid){var off=D.faelle.filter(function(f){return OPEN(f)&&f.ty
   $('#gcl',m).onclick=function(){m.remove()};var sel=$('select#gf',m);if(sel)sel.onchange=function(){var o=sel.options[sel.selectedIndex];if(o.dataset.kz)$('#gkz',m).value=o.dataset.kz};
   $('#ggo',m).onclick=async function(){var b=this;b.disabled=true;b.textContent='Wird gesendet …';try{var j=await api('/gutachter',{method:'POST',body:{fall_id:$('#gf',m).value,kennzeichen:$('#gkz',m).value,ort:$('#gort',m).value,kontakt:$('#gkon',m).value,telefon:$('#gtel',m).value,text:$('#gtx',m).value}});m.remove();toast(j.info);if(cur)openCase(cur.id)}catch(e){$('#gerr',m).textContent=e.message;b.disabled=false;b.textContent='Gutachter beauftragen'}}}
 window.gutachter=gutachter;
+var KIV=[];
+function kiCard(){return '<button class="kic" onclick="kiOpen()"><span class="kis">✨</span><div><b>Fragen Sie Ihren Fuhrpark</b><small>Der KI-Assistent antwortet sofort aus Ihren Daten – z. B. „Welche Fahrzeuge hatten 2026 mehr als 2 Schäden?“</small></div><i>›</i></button>'}
+function kiMsg(w,html){var l=$('#kil');if(!l)return;var d=document.createElement('div');d.className='kim '+w;d.innerHTML=html;l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
+function kiFmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function kiOpen(){var m=modal('<div class="kih"><span class="kis">✨</span><div><b>KI-Assistent</b><small>Antworten nur aus den Daten Ihrer Firma</small></div></div><div class="kil" id="kil"></div>'+
+  '<div class="kiq" id="kiq">'+['Welche Fahrzeuge hatten 2026 mehr als 2 Schäden?','Wie viel haben uns Glasschäden gekostet?','Welche Schäden sind noch offen?','Wo liegt der Fahrzeugschein von '+(D.fuhrpark[0]?D.fuhrpark[0].kz:'M-AB 123')+'?'].map(function(q){return '<button>'+esc(q)+'</button>'}).join('')+'</div>'+
+  '<form class="kif" id="kif"><input type="text" id="kii" placeholder="Ihre Frage zum Fuhrpark …" autocomplete="off"><button class="btn" id="kis">Fragen</button></form><p class="kin">KI kann Fehler machen – maßgeblich sind Ihre Vertragsunterlagen und die ERGO-Abrechnung.</p><button class="btn ghost wide" id="kicl" style="margin-top:6px">Schließen</button>');
+  m.classList.add('kimodal');$('#kicl',m).onclick=function(){m.remove()};
+  KIV.forEach(function(v){kiMsg('u',esc(v.f));kiMsg('a',kiFmt(v.a))});if(!KIV.length)kiMsg('a','Hallo! Fragen Sie mich alles zu Ihrem Fuhrpark, Ihren Schäden und Dokumenten. 🚗');
+  var ask=async function(q){q=String(q||'').trim();if(q.length<3)return;$('#kii',m).value='';kiMsg('u',esc(q));var w=kiMsg('a','<span class="kidot"><i></i><i></i><i></i></span>');$('#kis',m).disabled=true;
+    try{var j=await api('/ki',{method:'POST',body:{frage:q,verlauf:KIV.slice(-4)}});w.innerHTML=kiFmt(j.antwort)+(j.docs&&j.docs.length?'<div class="kid">'+j.docs.map(function(d){return '<a href="'+API+'/doc/'+d.id+'" target="_blank" rel="noopener">📄 '+esc(d.titel)+'</a>'}).join('')+'</div>':'');KIV.push({f:q,a:j.antwort})}
+    catch(e){w.innerHTML='<span style="color:var(--amber)">'+esc(e.message)+'</span>'}$('#kis',m).disabled=false;var l=$('#kil');if(l)l.scrollTop=l.scrollHeight};
+  $('#kif',m).onsubmit=function(e){e.preventDefault();ask($('#kii',m).value)};
+  m.querySelectorAll('#kiq button').forEach(function(b){b.onclick=function(){ask(b.textContent)}});setTimeout(function(){$('#kii',m).focus()},50)}
+window.kiOpen=kiOpen;
+
 function ulNorm(k){return String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
 function ulKz(d){var t=String(d.titel||'');if(d.kategorie==='fahrzeug'){var m=t.match(/–\s*(.+?)(\s*\(\d+\))?$/);return m?m[1]:''}return t.split(' · ')[0]}
 function ulName(d){var t=String(d.titel||'');if(d.kategorie==='fahrzeug')return t;var i=t.indexOf(' · ');return i>=0?t.slice(i+3):t}
