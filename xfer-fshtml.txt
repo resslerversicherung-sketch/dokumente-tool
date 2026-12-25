@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f5f7">
+<title>Führerscheinkontrolle – __FIRMA__</title>
+<style>
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--mute:#6e6e73;--line:rgba(0,0,0,.08);--blue:#2459DB;--green:#1d9e52;--amber:#c76a00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:480px;margin:0 auto;padding:22px 16px calc(30px + env(safe-area-inset-bottom,0px))}
+.lg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:18px}.lg img{height:26px}
+h1{font-size:27px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:14px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+input[type=text]{width:100%;border:1px solid var(--line);background:#f2f2f7;border-radius:12px;padding:13px 14px;font:inherit;margin-bottom:12px;outline:0}
+input[type=text]:focus{border-color:var(--blue);background:#fff}
+.shot{display:flex;align-items:center;gap:14px;width:100%;border:2px dashed #c7d3f5;background:#f4f7ff;border-radius:16px;padding:14px;cursor:pointer;margin-bottom:12px;text-align:left;font:inherit;color:inherit;position:relative;overflow:hidden}
+.shot .ic{width:64px;height:44px;border-radius:8px;background:#e3eaff;display:grid;place-items:center;font-size:22px;flex:none;overflow:hidden}
+.shot .ic img{width:100%;height:100%;object-fit:cover}
+.shot b{display:block;font-size:16px}.shot small{color:var(--mute);font-size:13px}
+.shot.ok{border-style:solid;border-color:#bfe6cf;background:#effaf3}
+.shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:980px;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:17px;padding:15px;cursor:pointer}
+.btn:disabled{opacity:.55}
+.err{color:#b4232f;font-size:14px;min-height:20px;margin-top:10px}
+.tip{font-size:13px;color:var(--mute);display:flex;gap:8px;margin-top:4px}
+.done{text-align:center;padding:30px 10px}.done .big{font-size:56px}
+</style></head><body><div class="w">
+<div class="lg"><img src="%%LOGO%%" alt="ERGO Flottenversicherung"></div>
+<div id="app"></div>
+</div>
+<script>
+var OK='__OK__'==='1',TOK='__TOK__',FIRMA='__FIRMA__',API='%%BASE%%/fs/'+TOK,F={};
+function $(s){return document.querySelector(s)}
+function bad(){$('#app').innerHTML='<div class="card done"><div class="big">🔗</div><h1>Link nicht mehr gültig</h1><p class="sub">Ihr Führerschein wurde bereits hochgeladen oder der Link wurde erneuert. Bitte nutzen Sie den Link aus der neuesten E-Mail.</p></div>'}
+function shot(k,t,s){return '<button type="button" class="shot" id="s'+k+'"><span class="ic">🪪</span><div><b>'+t+'</b><small>'+s+'</small></div><input type="file" accept="image/*" capture="environment" id="i'+k+'"></button>'}
+// Foto verkleinern (auch HEIC → JPG), damit der Upload schnell geht
+function shrink(file){return new Promise(function(ok){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=2000,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);ok({blob:b||file,url:URL.createObjectURL(b||file)})},'image/jpeg',.85)};im.onerror=function(){ok({blob:file,url:''})};im.src=u})}
+// Aufnahmedatum (EXIF DateTimeOriginal) aus dem Originalfoto lesen
+function exifDate(file){return file.slice(0,262144).arrayBuffer().then(function(buf){try{var v=new DataView(buf),o=2;if(v.getUint16(0)!==0xFFD8)return'';while(o<v.byteLength-4){var mk=v.getUint16(o),len=v.getUint16(o+2);if(mk===0xFFE1&&v.getUint32(o+4)===0x45786966){var t=o+10,le=v.getUint16(t)===0x4949,g16=function(p){return v.getUint16(p,le)},g32=function(p){return v.getUint32(p,le)};var rd=function(ifd,tag){var n=g16(t+ifd);for(var i=0;i<n;i++){var e=t+ifd+2+i*12;if(g16(e)===tag)return e}return 0};var ifd0=g32(t+4),ep=rd(ifd0,0x8769);if(!ep)return'';var ex=g32(ep+8),d=rd(ex,0x9003)||rd(ex,0x9004);if(!d)return'';var off=t+g32(d+8),s='';for(var j=0;j<19;j++)s+=String.fromCharCode(v.getUint8(off+j));return s}o+=2+len}}catch(e){}return''}).catch(function(){return''})}
+var M={};
+function form(){
+  $('#app').innerHTML='<h1>Führerschein hochladen</h1><p class="sub">'+(FIRMA?FIRMA+' führt':'Ihr Arbeitgeber führt')+' die vorgeschriebene Führerscheinkontrolle digital durch. Dauert nur eine Minute.</p>'+
+  '<div class="card"><label class="f" for="vn">Vorname</label><input type="text" id="vn" autocomplete="given-name" value="__VN__"><label class="f" for="nn">Nachname</label><input type="text" id="nn" autocomplete="family-name" value="__NN__"></div>'+
+  '<div class="card">'+shot('v','Vorderseite fotografieren','Mit Foto und Namen')+shot('h','Rückseite fotografieren','Mit den Führerscheinklassen')+
+  '<div class="tip">📸 <span>Bitte jetzt ein <b>neues Foto</b> aufnehmen – ältere Bilder aus der Galerie werden nicht angenommen. Gut ausleuchten, ohne Spiegelung.</span></div></div>'+
+  '<button class="btn" id="go">Absenden</button><div class="err" id="err"></div><p class="tip" style="margin-top:14px">🔒 <span>Ihre Fotos sieht nur die Fuhrparkverwaltung'+(FIRMA?' von '+FIRMA:'')+'. Übertragung verschlüsselt.</span></p>';
+  ['v','h'].forEach(function(k){$('#i'+k).onchange=async function(){var fl=this.files[0];if(!fl)return;$('#err').textContent='';
+    if(fl.lastModified&&Date.now()-fl.lastModified>15*60*1000){this.value='';F[k]=null;$('#s'+k).classList.remove('ok');$('#err').textContent='Dieses Foto ist zu alt. Bitte jetzt ein neues Foto Ihres Führerscheins aufnehmen.';return}
+    M['exif_'+k]=await exifDate(fl);M['lm_'+k]=fl.lastModified?new Date(fl.lastModified).toISOString():'';var r=await shrink(fl);F[k]=r.blob;var b=$('#s'+k);b.classList.add('ok');b.querySelector('.ic').innerHTML=r.url?'<img src="'+r.url+'" alt="">':'✓';b.querySelector('small').textContent='✓ Foto aufgenommen – tippen zum Wiederholen'}});
+  $('#go').onclick=async function(){var e=$('#err'),vn=$('#vn').value.trim(),nn=$('#nn').value.trim();
+    if(!vn||!nn){e.textContent='Bitte Vor- und Nachnamen eingeben.';return}
+    if(!F.v||!F.h){e.textContent='Bitte Vorder- und Rückseite fotografieren.';return}
+    var b=this;b.disabled=true;b.textContent='Wird hochgeladen …';var fd=new FormData();fd.append('vorname',vn);fd.append('nachname',nn);fd.append('vorne',F.v,'vorderseite.jpg');fd.append('hinten',F.h,'rueckseite.jpg');Object.keys(M).forEach(function(k){fd.append(k,M[k]||'')});
+    try{var r=await fetch(API,{method:'POST',body:fd}),j=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(j.error||'Fehler beim Hochladen.');
+      $('#app').innerHTML='<div class="card done"><div class="big">✅</div><h1>Vielen Dank!</h1><p class="sub">Ihr Führerschein wurde sicher übermittelt. In 6 Monaten erhalten Sie automatisch wieder eine kurze Erinnerung.</p></div>';scrollTo(0,0)}
+    catch(x){e.textContent=x.message;b.disabled=false;b.textContent='Absenden'}}}
+OK?form():bad();
+</script></body></html>

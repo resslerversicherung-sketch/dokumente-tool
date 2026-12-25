@@ -1,0 +1,163 @@
+<?php
+// EFV Schadentracker – Digitale Führerscheinkontrolle (Firmenportal + Upload-Seite für Mitarbeiter)
+if (!defined('ABSPATH')) exit;
+
+define('EFVS_FS_MONATE', 6);   // alle 6 Monate neu anfordern
+define('EFVS_FS_FRIST', 3);    // Tage bis zur roten Markierung
+
+function efvs_fs_aktiv($fid) { return in_array((int) $fid, array_map('intval', (array) get_option('efvs_fs_firmen', [6949])), true); }
+function efvs_fs_liste($fid) { $l = json_decode((string) get_post_meta($fid, 'efvs_fahrer', true), true); return is_array($l) ? $l : []; }
+function efvs_fs_save($fid, $l) { update_post_meta($fid, 'efvs_fahrer', wp_slash(wp_json_encode(array_values($l), JSON_UNESCAPED_UNICODE))); }
+function efvs_fs_plus($iso, $tage = 0, $monate = 0) { $d = new DateTime($iso ?: 'now', new DateTimeZone('UTC')); if ($monate) $d->modify("+$monate months"); if ($tage) $d->modify("+$tage days"); return $d->format('Y-m-d\TH:i:s.000\Z'); }
+function efvs_fs_name($x) { $n = trim(($x['vorname'] ?? '') . ' ' . ($x['nachname'] ?? '')); return $n !== '' ? $n : (string) ($x['email'] ?? 'Mitarbeiter'); }
+function efvs_fs_status($x) {
+  $now = efvs_now();
+  if (($x['status'] ?? '') === 'pruefen') return 'pruefen';
+  if (($x['status'] ?? '') === 'angefragt') return ($x['frist'] ?? '') && $now >= $x['frist'] ? 'rot' : 'offen';
+  return !empty($x['hochgeladen_am']) ? 'ok' : 'offen';
+}
+// Daten für das Firmenportal (ohne Token)
+function efvs_fs_portal($fid) {
+  if (!efvs_fs_aktiv($fid)) return null;
+  $out = [];
+  foreach (efvs_fs_liste($fid) as $x) $out[] = ['id' => $x['id'], 'name' => efvs_fs_name($x), 'vorname' => $x['vorname'] ?? '', 'nachname' => $x['nachname'] ?? '', 'email' => $x['email'] ?? '', 'status' => efvs_fs_status($x),
+    'angefragt_am' => $x['angefragt_am'] ?? '', 'frist' => $x['frist'] ?? '', 'hochgeladen_am' => $x['hochgeladen_am'] ?? '', 'naechste' => $x['naechste'] ?? '', 'front' => (int) ($x['front'] ?? 0), 'back' => (int) ($x['back'] ?? 0), 'geprueft_am' => $x['geprueft_am'] ?? '', 'manuell' => !empty($x['manuell']), 'geprueft_von' => $x['geprueft_von'] ?? '', 'ki' => $x['ki'] ?? null];
+  usort($out, function ($a, $b) { $o = ['rot' => 0, 'pruefen' => 1, 'offen' => 2, 'ok' => 3]; return [$o[$a['status']], $a['name']] <=> [$o[$b['status']], $b['name']]; });
+  return $out;
+}
+// Glocke: überfällige Mitarbeiter
+function efvs_fs_glocke($fid) {
+  $n = [];
+  foreach ((array) efvs_fs_portal($fid) as $x) if ($x['status'] === 'rot')
+    $n[] = ['zeit' => $x['frist'], 'icon' => '🪪', 'titel' => 'Führerschein fehlt', 'text' => $x['name'] . ' hat seinen Führerschein noch nicht hochgeladen.', 'link' => '#fuehrerschein'];
+  foreach ((array) efvs_fs_portal($fid) as $x) if ($x['status'] === 'pruefen') {
+    $ki = $x['ki'] ?? null;
+    if ($ki && ($ki['ergebnis'] ?? '') === 'auffaellig') $n[] = ['zeit' => $ki['zeit'], 'icon' => '⚠️', 'titel' => 'KI-Prüfung: Führerschein auffällig', 'text' => $x['name'] . ': ' . ($ki['hinweise'][0] ?? 'Bitte prüfen.') . ' Bitte prüfen und Status setzen.', 'link' => '#fuehrerschein'];
+    else $n[] = ['zeit' => $x['hochgeladen_am'], 'icon' => '📋', 'titel' => 'Führerschein bitte prüfen', 'text' => $x['name'] . ' hat seinen Führerschein hochgeladen.', 'link' => '#fuehrerschein'];
+  }
+  return $n;
+}
+function efvs_fs_link($x) { return efvs_base() . '/fs/' . $x['token']; }
+function efvs_fs_anfrage_mail($f, &$x) {
+  $s = efvs_settings();
+  $x['status'] = 'angefragt'; $x['angefragt_am'] = efvs_now(); $x['frist'] = efvs_fs_plus($x['angefragt_am'], EFVS_FS_FRIST); $x['rot_gemeldet'] = false;
+  $x['token'] = strtolower(efvs_token(32));
+  $hallo = trim((string) ($x['vorname'] ?? '')) !== '' ? 'Hallo ' . efvs_e($x['vorname']) . ',' : 'Guten Tag,';
+  $html = efvs_mail_html($s, 'Bitte laden Sie Ihren Führerschein hoch', $hallo . '<br><br>' . efvs_e($f->post_title) . ' führt die vorgeschriebene <b>Führerscheinkontrolle</b> für Firmenfahrzeuge digital durch.<br><br>Bitte fotografieren Sie jetzt die <b>Vorder- und Rückseite</b> Ihres Führerscheins. Das dauert nur eine Minute.',
+    efvs_fs_link($x), 'Führerschein hochladen', '⏱ Bitte innerhalb von <b>' . EFVS_FS_FRIST . ' Tagen</b> hochladen. Es werden nur aktuelle Fotos angenommen – bitte direkt mit dem Handy aufnehmen.<br>🔒 Ihre Fotos sieht nur die Fuhrparkverwaltung von ' . efvs_e($f->post_title) . '.');
+  return efvs_send_mail($s, ['to' => $x['email'], 'subject' => 'Führerscheinkontrolle – ' . $f->post_title, 'html' => $html, 'from_name' => 'ERGO Flottenportal']);
+}
+
+// ---------- Firmenportal-Schnittstelle: /api/p/<firma>/fs/... ----------
+function efvs_fs_api($f, $sub, $m, $b) {
+  global $wpdb;
+  $fid = $f->ID; if (!efvs_fs_aktiv($fid)) return efvs_json(['error' => 'Nicht verfügbar.'], 404);
+  $l = efvs_fs_liste($fid); $s = efvs_settings();
+  $find = function ($id) use ($l) { foreach ($l as $i => $x) if ($x['id'] === (string) $id) return $i; return null; };
+  if ($sub === '/fs/neu' && $m === 'POST') {
+    $em = efvs_norm_email($b['email'] ?? '');
+    if (!is_email($em)) return efvs_json(['error' => 'Bitte eine gültige E-Mail-Adresse angeben.'], 400);
+    foreach ($l as $x) if (efvs_norm_email($x['email'] ?? '') === $em) return efvs_json(['error' => 'Diese E-Mail-Adresse ist bereits eingetragen.'], 400);
+    $x = ['id' => strtolower(efvs_token(10)), 'email' => $em, 'vorname' => mb_substr(trim((string) ($b['vorname'] ?? '')), 0, 60), 'nachname' => mb_substr(trim((string) ($b['nachname'] ?? '')), 0, 60), 'angelegt' => efvs_now()];
+    $r = efvs_fs_anfrage_mail($f, $x); $l[] = $x; efvs_fs_save($fid, $l);
+    efvs_mail_info($s, "Führerscheinkontrolle: Mitarbeiter angelegt – {$f->post_title}", "{$f->post_title} hat im Firmenportal einen Mitarbeiter für die Führerscheinkontrolle angelegt:\n" . efvs_fs_name($x) . " ($em)\nAnfrage-Mail: " . ($r['ok'] ? 'gesendet' : 'FEHLER ' . $r['error']), efvs_portal_link($fid) . '#fuehrerschein');
+    return efvs_json(['ok' => $r['ok'], 'info' => $r['ok'] ? "Die E-Mail mit der Bitte um den Führerschein wurde an $em gesendet." : 'Eingetragen, aber die E-Mail konnte nicht gesendet werden.', 'fs' => efvs_fs_portal($fid)]);
+  }
+  if ($sub === '/fs/erinnern' && $m === 'POST') {
+    $i = $find($b['id'] ?? ''); if ($i === null) return efvs_json(['error' => 'Nicht gefunden.'], 404);
+    $r = efvs_fs_anfrage_mail($f, $l[$i]); efvs_fs_save($fid, $l);
+    return efvs_json(['ok' => $r['ok'], 'info' => $r['ok'] ? 'Erinnerung gesendet an ' . $l[$i]['email'] . '.' : 'E-Mail konnte nicht gesendet werden.', 'fs' => efvs_fs_portal($fid)]);
+  }
+  if ($sub === '/fs/geprueft' && $m === 'POST') {
+    $i = $find($b['id'] ?? ''); if ($i === null) return efvs_json(['error' => 'Nicht gefunden.'], 404);
+    $x = $l[$i]; $man = empty($x['front']) || ($x['status'] ?? '') === 'angefragt';
+    $x['status'] = 'ok'; $x['geprueft_am'] = efvs_now(); $x['manuell'] = $man; $x['token'] = ''; $x['rot_gemeldet'] = false; $x['geprueft_von'] = 'Fuhrparkleitung'; if (!empty($x['ki'])) $x['ki']['bestaetigt'] = efvs_now();
+    if ($man) $x['hochgeladen_am'] = $x['geprueft_am'];
+    $x['naechste'] = efvs_fs_plus($x['geprueft_am'], 0, EFVS_FS_MONATE); $l[$i] = $x; efvs_fs_save($fid, $l);
+    efvs_mail_info($s, "Führerscheinkontrolle: als geprüft bestätigt – {$f->post_title}", "{$f->post_title} hat den Führerschein von " . efvs_fs_name($x) . ' als geprüft bestätigt' . ($man ? ' (manuell, ohne Foto-Upload – Original gesehen)' : '') . '. Nächste Anfrage: ' . efvs_fmt_datum($x['naechste'], false), efvs_portal_link($fid) . '#fuehrerschein');
+    return efvs_json(['ok' => true, 'info' => efvs_fs_name($x) . ' ist als geprüft markiert. Nächste Anfrage am ' . efvs_fmt_datum($x['naechste'], false) . '.', 'fs' => efvs_fs_portal($fid)]);
+  }
+  if ($sub === '/fs/ki' && $m === 'POST' && function_exists('efvs_fs_ki_run')) {
+    $i = $find($b['id'] ?? ''); if ($i === null || empty($l[$i]['front'])) return efvs_json(['error' => 'Kein Foto vorhanden.'], 404);
+    $x = efvs_fs_ki_run($fid, $l[$i]['id']);
+    return efvs_json(['ok' => (bool) $x, 'info' => $x ? (($x['ki']['ergebnis'] ?? '') === 'ok' ? 'KI-Prüfung ohne Auffälligkeiten – als geprüft markiert.' : 'KI-Prüfung: Auffälligkeiten gefunden – bitte prüfen.') : 'Prüfung nicht möglich.', 'fs' => efvs_fs_portal($fid)]);
+  }
+  if ($sub === '/fs/entfernen' && $m === 'POST') {
+    $i = $find($b['id'] ?? ''); if ($i === null) return efvs_json(['error' => 'Nicht gefunden.'], 404);
+    $weg = $l[$i]; array_splice($l, $i, 1); efvs_fs_save($fid, $l);
+    efvs_mail_info($s, "Führerscheinkontrolle: Mitarbeiter entfernt – {$f->post_title}", "{$f->post_title} hat " . efvs_fs_name($weg) . ' (' . ($weg['email'] ?? '') . ') aus der Führerscheinkontrolle entfernt.', efvs_portal_link($fid) . '#fuehrerschein');
+    return efvs_json(['ok' => true, 'info' => 'Mitarbeiter entfernt.', 'fs' => efvs_fs_portal($fid)]);
+  }
+  if (preg_match('#^/fs/bild/(\d+)$#', $sub, $r) && $m === 'GET') {
+    $ok = false; foreach ($l as $x) if ((int) ($x['front'] ?? 0) === (int) $r[1] || (int) ($x['back'] ?? 0) === (int) $r[1]) $ok = true;
+    if (!$ok) { status_header(404); echo 'Nicht gefunden'; return true; }
+    return efvs_serve_file((int) $r[1]);
+  }
+  return efvs_json(['error' => 'Nicht gefunden'], 404);
+}
+
+// ---------- Upload-Seite für Mitarbeiter: /schaden/fs/<token> ----------
+function efvs_fs_by_token($t) {
+  $t = preg_replace('/[^a-z0-9]/', '', strtolower((string) $t)); if (strlen($t) < 20) return null;
+  foreach ((array) get_option('efvs_fs_firmen', [6949]) as $fid) { $f = efvs_firma((int) $fid); if (!$f) continue;
+    foreach (efvs_fs_liste($f->ID) as $i => $x) if (($x['status'] ?? '') === 'angefragt' && hash_equals((string) ($x['token'] ?? ''), $t)) return [$f, $i]; }
+  return null;
+}
+function efvs_fs_public($tok, $m) {
+  global $wpdb;
+  $hit = efvs_fs_by_token($tok);
+  if ($m === 'POST') {
+    if (efvs_too_many('fs:' . efvs_ip())) return efvs_json(['error' => 'Zu viele Versuche. Bitte später erneut versuchen.'], 429);
+    if (!$hit) return efvs_json(['error' => 'Dieser Link ist nicht mehr gültig.'], 404);
+    [$f, $i] = $hit; $fid = $f->ID; $l = efvs_fs_liste($fid); $x = $l[$i]; $b = efvs_body();
+    $vn = mb_substr(trim((string) ($b['vorname'] ?? '')), 0, 60); $nn = mb_substr(trim((string) ($b['nachname'] ?? '')), 0, 60);
+    if ($vn === '' || $nn === '') return efvs_json(['error' => 'Bitte Vor- und Nachnamen eingeben.'], 400);
+    $vo = efvs_files('vorne'); $hi = efvs_files('hinten');
+    if (!$vo || !$hi) return efvs_json(['error' => 'Bitte ein Foto der Vorderseite und der Rückseite aufnehmen.'], 400);
+    foreach ([$vo[0], $hi[0]] as $u) { $mt = function_exists('mime_content_type') ? (string) mime_content_type($u['tmp']) : (string) $u['type'];
+      if (!preg_match('#^image/(jpeg|png|heic|heif|webp)#', $mt)) return efvs_json(['error' => 'Bitte nur Fotos (JPG, PNG, HEIC) hochladen.'], 400); }
+    $ord = 'firma-' . $fid . '/fuehrerschein'; $nm = "$vn $nn";
+    try { $a = efvs_store_file(0, $vo[0], 'fahrer', "Führerschein Vorderseite – $nm – ", EFVS_MAX_DATEI, $ord); $c = efvs_store_file(0, $hi[0], 'fahrer', "Führerschein Rückseite – $nm – ", EFVS_MAX_DATEI, $ord); }
+    catch (Exception $e) { return efvs_json(['error' => 'Foto zu groß (max. 15 MB).'], 400); }
+    $x['vorname'] = $vn; $x['nachname'] = $nn; $x['front'] = $a['id']; $x['back'] = $c['id']; $x['status'] = 'pruefen'; $x['hochgeladen_am'] = efvs_now(); $x['token'] = ''; $x['rot_gemeldet'] = false;
+    $l[$i] = $x; efvs_fs_save($fid, $l);
+    $meta = []; foreach (['exif_v', 'exif_h', 'lm_v', 'lm_h'] as $k) $meta[$k] = mb_substr((string) ($b[$k] ?? ''), 0, 40);
+    efvs_json(['ok' => true]); efvs_finish();
+    @set_time_limit(200);
+    $erg = function_exists('efvs_fs_ki_run') ? efvs_fs_ki_run($fid, $x['id'], $meta) : null;
+    $s = efvs_settings(); $to = efvs_firma_emails($fid); $link = efvs_portal_link($fid) . '#fuehrerschein';
+    if ($erg && ($erg['ki']['ergebnis'] ?? '') === 'ok') {
+      $html = efvs_mail_html($s, 'Führerschein geprüft ✓', '<b>' . efvs_e($nm) . '</b> hat seinen Führerschein hochgeladen. Die automatische KI-Prüfung hat keine Auffälligkeiten gefunden – der Führerschein ist gültig und als <b>geprüft</b> markiert.' . (!empty($erg['ki']['gueltig_bis']) ? '<br>Gültig bis: ' . efvs_e(wp_date('d.m.Y', strtotime($erg['ki']['gueltig_bis']))) : '') . '<br><br>Nächste automatische Anfrage: ' . efvs_fmt_datum($erg['naechste'], false) . '.', $link, 'Im Portal ansehen');
+      $sub = "Führerschein automatisch geprüft ✓ – $nm – {$f->post_title}";
+    } else {
+      $hw = $erg ? (array) ($erg['ki']['hinweise'] ?? []) : ['Die automatische Prüfung war nicht möglich.'];
+      $html = efvs_mail_html($s, 'Führerschein bitte prüfen', '<b>' . efvs_e($nm) . '</b> hat seinen Führerschein hochgeladen. Bei der automatischen KI-Prüfung sind Auffälligkeiten aufgefallen:<br><br>• ' . implode('<br>• ', array_map('efvs_e', $hw)) . '<br><br>Bitte prüfen Sie die Fotos im Flottenportal unter „Führerscheine“ und setzen Sie den Status selbst („Als geprüft markieren“ oder neue Anfrage senden).', $link, 'Jetzt prüfen');
+      $sub = "⚠️ Führerschein auffällig – bitte prüfen – $nm – {$f->post_title}";
+    }
+    efvs_send_mail($s, ['to' => $to ?: $s['benachrichtigung_email'], 'subject' => $sub, 'html' => $html, 'from_name' => 'ERGO Flottenportal']);
+    return true;
+  }
+  $firma = $hit ? esc_html($hit[0]->post_title) : '';
+  $x = $hit ? efvs_fs_liste($hit[0]->ID)[$hit[1]] : [];
+  return efvs_html(efvs_page('fuehrerschein.html', ['__FIRMA__' => $firma, '__OK__' => $hit ? '1' : '0', '__TOK__' => $hit ? esc_attr($tok) : '', '__VN__' => esc_attr($x['vorname'] ?? ''), '__NN__' => esc_attr($x['nachname'] ?? '')]), false);
+}
+
+// ---------- Automatik (stündlich über den 5-Minuten-Cron) ----------
+function efvs_fs_cron() {
+  if (get_transient('efvs_fs_lauf')) return; set_transient('efvs_fs_lauf', 1, HOUR_IN_SECONDS);
+  $s = efvs_settings(); $now = efvs_now();
+  foreach ((array) get_option('efvs_fs_firmen', [6949]) as $fid) {
+    $f = efvs_firma((int) $fid); if (!$f) continue; $l = efvs_fs_liste($f->ID); $chg = false; $rot = [];
+    foreach ($l as $i => $x) {
+      if (!empty($x['demo'])) continue;
+      if (($x['status'] ?? '') === 'ok' && !empty($x['naechste']) && $now >= $x['naechste'] && is_email($x['email'] ?? '')) { efvs_fs_anfrage_mail($f, $l[$i]); $chg = true; }
+      elseif (($x['status'] ?? '') === 'angefragt' && !empty($x['frist']) && $now >= $x['frist'] && empty($x['rot_gemeldet'])) { $l[$i]['rot_gemeldet'] = true; $rot[] = efvs_fs_name($x); $chg = true; }
+    }
+    if ($chg) efvs_fs_save($f->ID, $l);
+    if ($rot) {
+      $html = efvs_mail_html($s, 'Führerschein noch nicht hochgeladen', 'Folgende Mitarbeiter haben ihren Führerschein nach ' . EFVS_FS_FRIST . ' Tagen noch nicht hochgeladen:<br><br><b>' . implode('<br>', array_map('efvs_e', $rot)) . '</b><br><br>Im Flottenportal können Sie die Erinnerung mit einem Klick erneut senden.', efvs_portal_link($f->ID) . '#fuehrerschein', 'Zum Flottenportal');
+      efvs_send_mail($s, ['to' => efvs_firma_emails($f->ID) ?: $s['benachrichtigung_email'], 'subject' => 'Führerscheinkontrolle: ' . count($rot) . ' Mitarbeiter überfällig – ' . $f->post_title, 'html' => $html, 'from_name' => 'ERGO Flottenportal']);
+    }
+  }
+}
+add_action('efvs_cron', 'efvs_fs_cron');
