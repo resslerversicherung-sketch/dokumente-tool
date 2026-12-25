@@ -523,11 +523,15 @@ function ulUpload(kz){var m=modal('<div style="font-size:36px">📎</div><h2>Fah
   $('#ulgo',m).onclick=function(){var b=this,L=[].slice.call($('#ulf',m).files),e=$('#ulerr',m);e.textContent='';
     if(!L.length){e.textContent='Bitte mindestens eine Datei auswählen.';return}
     var bad=L.filter(function(f){return !/\.(pdf|zip)$/i.test(f.name)});if(bad.length){e.textContent='Nur PDF- und ZIP-Dateien: '+bad.map(function(f){return f.name}).join(', ');return}
-    var fd=new FormData();fd.append('kennzeichen',$('#ulkz',m).value);L.forEach(function(f){fd.append('dateien[]',f,f.name)});
-    b.disabled=true;var x=new XMLHttpRequest();x.open('POST',API+'/unterlagen');x.withCredentials=true;
-    x.upload.onprogress=function(ev){if(ev.lengthComputable)b.textContent='Wird hochgeladen … '+Math.round(ev.loaded/ev.total*100)+' %'};
-    x.onload=function(){var j={};try{j=JSON.parse(x.responseText)}catch(_){}if(x.status===401){login();return}if(x.status>=200&&x.status<300&&j.ok){m.remove();toast(j.info);if(j.docs)D.docs=j.docs;route()}else{e.textContent=j.error||(x.status===413?'Dateien zu groß für einen Upload – bitte in mehreren Schritten hochladen.':'Fehler beim Hochladen.');b.disabled=false;b.textContent='Hochladen'}};
-    x.onerror=function(){e.textContent='Verbindung unterbrochen – bitte erneut versuchen.';b.disabled=false;b.textContent='Hochladen'};x.send(fd)}}
+    var big=L.filter(function(f){return f.size>100*1024*1024});if(big.length){e.textContent='Max. 100 MB je Datei: '+big.map(function(f){return f.name}).join(', ');return}
+    var kz=$('#ulkz',m).value,i=0,ok=0,last=null;b.disabled=true;
+    var next=function(){if(i>=L.length){m.remove();toast(ok+' Datei'+(ok===1?'':'en')+' für '+kz+' hochgeladen – vielen Dank!');if(last&&last.docs)D.docs=last.docs;route();return}
+      var f=L[i],fd=new FormData();fd.append('kennzeichen',kz);fd.append('dateien[]',f,f.name);var x=new XMLHttpRequest();x.open('POST',API+'/unterlagen');x.withCredentials=true;
+      x.upload.onprogress=function(ev){if(ev.lengthComputable)b.textContent='Datei '+(i+1)+'/'+L.length+' · '+Math.round(ev.loaded/ev.total*100)+' %'};
+      x.onload=function(){var j={};try{j=JSON.parse(x.responseText)}catch(_){}if(x.status===401){login();return}
+        if(x.status>=200&&x.status<300&&j.ok){ok++;last=j;i++;next()}else{e.textContent=(j.error||(x.status===413?'Datei zu groß: '+f.name:'Fehler beim Hochladen: '+f.name))+(ok?' ('+ok+' Datei(en) wurden bereits übertragen)':'');if(last&&last.docs)D.docs=last.docs;b.disabled=false;b.textContent='Erneut versuchen'}};
+      x.onerror=function(){e.textContent='Verbindung unterbrochen bei '+f.name+' – bitte erneut versuchen.';b.disabled=false;b.textContent='Erneut versuchen'};x.send(fd)};
+    next()}}
 window.ulUpload=ulUpload;
 
 function postBadge(){var n=D.docs.filter(function(d){return !d.gelesen_am&&d.kategorie!=='fahrzeug'&&d.kategorie!=='unterlagen'}).length;document.querySelectorAll('[data-t="post"] .fsb,[data-t="post"] .bd2').forEach(function(b){if(n)b.textContent=n;else b.remove()})}
